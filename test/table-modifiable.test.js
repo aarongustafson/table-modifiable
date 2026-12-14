@@ -48,11 +48,166 @@ describe('TableModifiableElement', () => {
 	});
 
 	describe('properties', () => {
+		it('reflects detached configuration without creating controls or events', async () => {
+			const detached = document.createElement('table-modifiable');
+			const change = vi.fn();
+			detached.addEventListener('table-modifiable:change', change);
+			for (const [property, attribute] of [
+				['removable', 'removable'],
+				['startWith', 'start-with'],
+				['buttonLabel', 'button-label'],
+				['buttonAriaLabel', 'button-aria-label'],
+				['toolsLabel', 'tools-label'],
+			]) {
+				detached[property] = 'Nom';
+				expect(detached.getAttribute(attribute)).toBe('Nom');
+				detached.setAttribute(attribute, '');
+				expect(detached[property]).toBe('');
+				detached[property] = '';
+				expect(detached[property]).toBeNull();
+				detached[property] = undefined;
+				expect(detached.hasAttribute(attribute)).toBe(false);
+			}
+			await waitForInitialization();
+			expect(detached.children).toHaveLength(0);
+			expect(change).not.toHaveBeenCalled();
+		});
+
 		it('should reflect removable attribute via property', () => {
 			element.removable = 'Name,Email';
 			expect(element.getAttribute('removable')).toBe('Name,Email');
 			element.removable = null;
 			expect(element.hasAttribute('removable')).toBe(false);
+		});
+
+		describe('live configuration and cleanup', () => {
+			beforeEach(async () => {
+				element.removable = 'Name,Email';
+				element.innerHTML = `
+					<table>
+						<thead><tr><th>Name</th><th>Email</th></tr></thead>
+						<tbody><tr><td><input name="name" value="Ada"></td><td>ada@example.com</td></tr></tbody>
+					</table>
+				`;
+				await waitForInitialization();
+			});
+
+			it('relabels existing controls without resetting visibility, focus, values, or events', async () => {
+				const button = element.querySelector(
+					'.modification-tools-toggle',
+				);
+				const tools = element.querySelector('.modification-tools');
+				const checkbox = tools.querySelectorAll('input')[1];
+				const field = element.querySelector('td input');
+				field.value = 'Grace';
+				checkbox.click();
+				checkbox.focus();
+				const change = vi.fn();
+				element.addEventListener('table-modifiable:change', change);
+
+				element.buttonLabel = 'Modifier <b>le tableau</b>';
+				element.setAttribute('tools-label', 'Afficher les colonnes');
+				await waitForInitialization();
+
+				expect(
+					element.querySelector('.modification-tools-toggle'),
+				).toBe(button);
+				expect(element.querySelector('.modification-tools')).toBe(
+					tools,
+				);
+				expect(button.textContent).toBe('Modifier <b>le tableau</b>');
+				expect(button.querySelector('b')).toBeNull();
+				expect(button.getAttribute('aria-label')).toBe(
+					button.textContent,
+				);
+				expect(
+					tools.querySelector('.modification-tools-heading')
+						.textContent,
+				).toBe('Afficher les colonnes');
+				expect(checkbox.checked).toBe(false);
+				expect(element.querySelectorAll('th')[1].style.display).toBe(
+					'none',
+				);
+				expect(document.activeElement).toBe(checkbox);
+				expect(field.value).toBe('Grace');
+				expect(change).not.toHaveBeenCalled();
+
+				element.buttonAriaLabel = 'Modifier les colonnes du tableau';
+				element.buttonLabel = 'Colonnes';
+				expect(button.getAttribute('aria-label')).toBe(
+					'Modifier les colonnes du tableau',
+				);
+				element.buttonAriaLabel = null;
+				expect(button.getAttribute('aria-label')).toBe('Colonnes');
+				element.buttonLabel = '';
+				element.setAttribute('tools-label', '');
+				expect(button.textContent).toBe('Modify Table');
+				expect(button.getAttribute('aria-label')).toBe('Modify Table');
+				expect(
+					tools.querySelector('.modification-tools-heading')
+						.textContent,
+				).toBe('Show/Hide Columns');
+			});
+
+			it('restores previous visibility before rebuilding controls and removes stale listeners', async () => {
+				const oldCheckbox = element.querySelectorAll(
+					'.modification-tools input',
+				)[1];
+				oldCheckbox.click();
+				const change = vi.fn();
+				element.addEventListener('table-modifiable:change', change);
+
+				element.startWith = 'Name,Email';
+				await waitForInitialization();
+
+				expect(
+					element.querySelectorAll('.modification-tools input')[1]
+						.checked,
+				).toBe(true);
+				expect(element.querySelectorAll('th')[1].style.display).toBe(
+					'',
+				);
+				expect(element.querySelectorAll('td')[1].style.display).toBe(
+					'',
+				);
+				oldCheckbox.click();
+				expect(change).not.toHaveBeenCalled();
+			});
+
+			it('restores authored display values and priorities on disconnect without overwriting later author changes', async () => {
+				const header = element.querySelectorAll('th')[1];
+				const cell = element.querySelectorAll('td')[1];
+				header.style.setProperty('display', 'block', 'important');
+				cell.style.display = 'inline';
+				element
+					.querySelectorAll('.modification-tools input')[1]
+					.click();
+				cell.style.display = 'block';
+
+				element.remove();
+
+				expect(header.style.display).toBe('block');
+				expect(header.style.getPropertyPriority('display')).toBe(
+					'important',
+				);
+				expect(cell.style.display).toBe('block');
+				expect(element.querySelector('.modification-tools')).toBeNull();
+			});
+
+			it('restores hidden cells when configuration becomes unusable', async () => {
+				element
+					.querySelectorAll('.modification-tools input')[1]
+					.click();
+				element.removable = null;
+				await waitForInitialization();
+				expect(element.querySelector('.modification-tools')).toBeNull();
+				expect(element.querySelectorAll('th')[1].style.display).toBe(
+					'',
+				);
+				expect(element.querySelectorAll('td')[1].style.display).toBe(
+					'',
+				);
+			});
 		});
 
 		it('should reflect start-with attribute via property', () => {

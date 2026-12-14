@@ -7,7 +7,7 @@
 			"declarations": [
 				{
 					"kind": "class",
-					"description": "Enhances the first light-DOM table with native popover controls for column visibility. Configure exact first-header-row names before initialization. The component injects no CSS. Attribute and structural child-list changes rebuild controls; previous hidden cell styles are not restored during cleanup. Disconnecting cancels initialization, disconnects the observer, and removes controls and their listener.",
+					"description": "Enhances the first light-DOM table with native popover controls for column visibility. The component injects no CSS. Label changes update in place without resetting choices or focus; column-list and table-structure changes rebuild controls using start-with. Cleanup restores component-owned inline display changes unless changed externally. Disconnecting cancels initialization, disconnects the observer, removes controls and their listener, and releases cell references. Pre-definition properties replay through setters at upgrade, including while detached; detached configuration reflects without rendering or events. Getters return authored attribute strings or null. Setting null, undefined, or an empty string removes the attribute; a directly authored empty attribute remains an empty getter value and uses the documented default.",
 					"name": "TableModifiableElement",
 					"members": [
 						{
@@ -16,7 +16,7 @@
 							"type": { "text": "string | null" },
 							"attribute": "removable",
 							"reflects": true,
-							"description": "Required comma-separated exact first-header-row names. Missing or empty values leave the table unenhanced and emit a warning."
+							"description": "Required comma-separated exact first-header-row names. Missing or empty values leave the table unenhanced and emit a warning. Connected changes schedule a rebuild."
 						},
 						{
 							"kind": "field",
@@ -24,7 +24,7 @@
 							"type": { "text": "string | null" },
 							"attribute": "start-with",
 							"reflects": true,
-							"description": "Initially visible removable columns. Missing or empty attributes show all removable columns. Use valid matching names; unknown names can hide all removable columns."
+							"description": "Initially visible removable columns. Missing or empty attributes show all removable columns. Use valid matching names; unknown names can hide all removable columns. Connected changes schedule a rebuild."
 						},
 						{
 							"kind": "field",
@@ -32,7 +32,7 @@
 							"type": { "text": "string | null" },
 							"attribute": "button-label",
 							"reflects": true,
-							"description": "Visible toggle label; missing or empty attributes use Modify Table."
+							"description": "Visible toggle label; missing or empty attributes use Modify Table. Updates existing text and the fallback accessible name in place."
 						},
 						{
 							"kind": "field",
@@ -40,7 +40,7 @@
 							"type": { "text": "string | null" },
 							"attribute": "button-aria-label",
 							"reflects": true,
-							"description": "Accessible toggle label; missing or empty values use button-label or its default. Include the visible label in a longer accessible name."
+							"description": "Accessible toggle label; missing or empty values use button-label or its default. Include the visible label in a longer accessible name. Updates the existing button in place."
 						},
 						{
 							"kind": "field",
@@ -48,7 +48,7 @@
 							"type": { "text": "string | null" },
 							"attribute": "tools-label",
 							"reflects": true,
-							"description": "Visible panel label; missing or empty values use Show/Hide Columns."
+							"description": "Visible panel label; missing or empty values use Show/Hide Columns. Updates existing text in place."
 						}
 					],
 					"events": [
@@ -57,7 +57,7 @@
 							"type": {
 								"text": "CustomEvent<{ column: string, visible: boolean }>"
 							},
-							"description": "Bubbles after an accepted checkbox visibility change. Initial hiding and rejected last-checkbox changes do not emit this event."
+							"description": "Dispatched on the host after an accepted checkbox change updates cell visibility. Detail contains column (the trimmed list entry) and visible (the checkbox boolean). Bubbles: true; composed: false; cancelable: false. Unknown header names still emit after accepted changes. Initialization, label updates, rebuilds, cleanup, and rejected last-checkbox changes do not emit."
 						}
 					],
 					"attributes": [

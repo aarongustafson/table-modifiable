@@ -156,14 +156,24 @@ relying on these controls to validate it.
 
 All five attributes have matching properties (`removable`, `startWith`,
 `buttonLabel`, `buttonAriaLabel`, `toolsLabel`) typed as `string | null`.
-Changing a property reflects its attribute and schedules a rebuild. Assigning
+Getters return the authored attribute value, or `null` when it’s absent, rather
+than the resolved default. Changing a property reflects its attribute. Assigning
 `null`, `undefined`, or `''` removes it. Missing or empty labels use the defaults
 above; a missing or empty `start-with` starts all removable checkboxes checked.
+Directly setting an empty attribute preserves `''` as the getter value while
+using those same defaults.
 
-Configure these values before initialization. Rebuilding does not preserve an
-open popover, checkbox focus, or user choices, and cleanup does not clear
-previously hidden cell styles. Don’t use reconfiguration to preserve a customized
-view.
+The three label properties and attributes update existing controls in place,
+preserving an open popover, checkbox focus, user choices, and form values.
+Changing `removable` or `start-with` schedules a rebuild using the current
+configuration; that rebuild replaces controls and resets choices. Configure
+column lists before people start using the table.
+
+Properties assigned before the element is defined replay through their setters
+when it upgrades, including a detached `customElements.upgrade()` call. They take
+precedence over existing attributes and don’t leave own properties shadowing
+the accessors. Detached assignments still reflect attributes; enhancement and
+visibility changes wait until connection.
 
 ```javascript
 const modifiable = document.querySelector('table-modifiable');
@@ -173,7 +183,9 @@ modifiable.startWith = 'Name';
 
 ## Events
 
-Listen on the component or an ancestor; this event bubbles.
+Listen on the component or an ancestor. The host dispatches this event after
+updating cell visibility. It bubbles, isn’t cancelable, and isn’t composed, so
+it doesn’t cross an enclosing shadow root.
 
 | Event                     | Description                                  | Detail                                 |
 | ------------------------- | -------------------------------------------- | -------------------------------------- |
@@ -204,10 +216,15 @@ translate its controls. Set `button-aria-label` only when the button needs a
 longer name, and include the visible label in that name
 ([label in name](https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html)).
 The component has no shared localization object.
+Labels are inserted as text, not HTML. Updating them doesn’t emit a change event.
+Removing `button-aria-label` restores the current visible label as the accessible
+name; removing either visible label restores its English default.
 
 Translate the authored headers, caption, region name, and surrounding content
 too. Update `removable` and `start-with` to match the translated headers, and
 set `lang` on the component when its language differs from the page.
+The inherited `lang` property keeps its native meaning; it doesn’t select
+translations. Native properties such as `title` and `hidden` are unchanged.
 See the [French example](./demo/index.html#french-labels).
 
 ## Styling
@@ -341,11 +358,22 @@ or native operating-system high-contrast behavior. Test your target environment.
 ## Reconfiguration and disconnecting
 
 The component observes structural child-list changes under the host and its
-five configuration attributes. Rebuilds replace the controls. Disconnecting
-cancels pending animation-frame initialization, disconnects the observer,
+five configuration attributes. Label changes update text in place; column-list
+and table-structure changes schedule a rebuild, coalesced into an animation
+frame. Rebuilds replace controls and reapply `start-with`; they don’t preserve
+an open popover or checkbox focus.
+
+Before rebuilding, cleanup restores the inline cell display values and priorities
+the component changed, unless another script has since changed them. This
+prevents stale hidden cells from disagreeing with rebuilt controls. Author CSS,
+`hidden`, and other authored visibility rules still apply.
+
+Disconnecting cancels pending animation-frame initialization, disconnects the observer,
 removes the change listener and generated controls, and clears cached indexes.
-It does not restore hidden cells. Keep the table in place while people are
-using its controls; manage recovery and focus when your application replaces it.
+It also restores component-owned display changes by the same rule and releases
+the cell references. Reconnecting applies the current configuration again.
+Keep the table in place while people are using its controls; manage recovery and
+focus when your application replaces it.
 
 ## TypeScript
 
@@ -373,6 +401,16 @@ element.addEventListener(
 ```
 
 ## Development
+
+Browser CI uses the official Playwright image rather than downloading browser
+engines and system packages on each run. Keep its version in
+`.github/workflows/ci.yml` aligned with the locked Playwright packages;
+`test/browser-ci.test.js` checks that match and the suite/job timeout ordering.
+CI uses one worker with a 10-minute suite limit inside a 20-minute job.
+Failed tests retain traces in `test-results/`, uploaded as
+`browser-failure-evidence` for seven days. Inspect a downloaded trace with
+`npx playwright show-trace path/to/trace.zip`. Traces can include page and
+network data, so review their contents before sharing.
 
 ```bash
 # Install dependencies

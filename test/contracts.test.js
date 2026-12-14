@@ -50,7 +50,10 @@ it('describes real reflected properties, author-style hooks and registration exp
 		);
 		expect(member.type.text).toBe('string | null');
 		expect(member.reflects).toBe(true);
-		expect(declarations).toContain(`${property}: string | null`);
+		expect(declarations).toContain(`get ${property}(): string | null;`);
+		expect(declarations).toContain(
+			`set ${property}(value: string | null | undefined);`,
+		);
 	}
 	expect(component.slots || []).toEqual([]);
 	expect(component.cssProperties.map((entry) => entry.name)).toEqual([

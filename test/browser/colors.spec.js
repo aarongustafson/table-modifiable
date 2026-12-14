@@ -3,9 +3,27 @@ import { test, expect } from '@playwright/test';
 import { expectNativeFocus } from './demo-fixture.js';
 
 test.beforeEach(async ({ page }) => {
+	await page.addInitScript(() =>
+		localStorage.setItem('web-component-demo-tabs', 'off'),
+	);
 	await page.route(
 		'https://cdn.jsdelivr.net/npm/microlighter@2.2.0/dist/**',
 		(route) => route.abort(),
+	);
+	await page.route(
+		'https://cdn.jsdelivr.net/npm/@aarongustafson/tabbed-interface@3.2.0/*',
+		async (route) => {
+			const path = new URL(route.request().url()).pathname
+				.split('/')
+				.at(-1);
+			expect(['define.js', 'tabbed-interface.js']).toContain(path);
+			await route.fulfill({
+				contentType: 'text/javascript',
+				body: await read(
+					`node_modules/@aarongustafson/tabbed-interface/${path}`,
+				),
+			});
+		},
 	);
 });
 
@@ -129,17 +147,21 @@ async function measurements(locator) {
 }
 
 async function demo(page, name = 'index.html') {
-	await page.route('https://esm.sh/**', (route) =>
-		route.fulfill({ contentType: 'text/javascript', body: source }),
+	await page.route(
+		'https://esm.sh/@aarongustafson/table-modifiable@1.1.3/table-modifiable.js?bundle&target=es2022',
+		(route) =>
+			route.fulfill({ contentType: 'text/javascript', body: source }),
 	);
-	await page.route('https://unpkg.com/**', (route) =>
-		route.fulfill({
-			contentType: 'text/javascript',
-			body: definition.replace(
-				"'./table-modifiable.js'",
-				"'http://127.0.0.1:4182/table-modifiable.js'",
-			),
-		}),
+	await page.route(
+		'https://unpkg.com/@aarongustafson/table-modifiable@latest/define.js?module',
+		(route) =>
+			route.fulfill({
+				contentType: 'text/javascript',
+				body: definition.replace(
+					"'./table-modifiable.js'",
+					"'http://127.0.0.1:4182/table-modifiable.js'",
+				),
+			}),
 	);
 	await page.goto(`/demo/${name}`);
 	await expect(
@@ -554,10 +576,29 @@ for (const [name, destinations] of Object.entries({
 		page,
 	}) => {
 		await demo(page, name);
-		const ids = await page
-			.locator('[id]')
-			.evaluateAll((nodes) => nodes.map((node) => node.id));
-		expect(new Set(ids).size).toBe(ids.length);
+		const scopes = await page.evaluate(() => {
+			const scopes = [];
+			function inspect(root, name) {
+				scopes.push({
+					name,
+					ids: [...root.querySelectorAll('[id]')].map(
+						(node) => node.id,
+					),
+				});
+				for (const node of root.querySelectorAll('*')) {
+					if (node.shadowRoot)
+						inspect(
+							node.shadowRoot,
+							`${name} > ${node.localName}#${node.id}`,
+						);
+				}
+			}
+			inspect(document, 'document');
+			return scopes;
+		});
+		for (const { name, ids } of scopes) {
+			expect(new Set(ids).size, name).toBe(ids.length);
+		}
 		for (const destination of destinations) {
 			const block = page.locator(`#${destination}`);
 			await expect(block.locator(':scope > h2, :scope > h3')).toHaveCount(
@@ -625,9 +666,13 @@ for (const name of ['index.html', 'esm.html', 'unpkg.html']) {
 		await demo(page, name);
 		await expect(page.locator('.code-demo-pair').first()).toBeVisible();
 		for (const pair of await page.locator('.code-demo-pair').all()) {
-			await expect(pair.locator(':scope > *')).toHaveCount(2);
-			await expect(pair.locator(':scope > micro-lighter')).toHaveCount(1);
-			await expect(pair.locator(':scope > .demo')).toHaveCount(1);
+			await expect(pair.locator(':scope > *')).toHaveCount(1);
+			const tabs = pair.locator(
+				':scope > tabbed-interface[data-demo-tabs]',
+			);
+			await expect(tabs).toHaveCount(1);
+			await expect(tabs.locator(':scope > micro-lighter')).toHaveCount(1);
+			await expect(tabs.locator(':scope > .demo')).toHaveCount(1);
 		}
 		for (const width of [1400, 1024, 768, 320]) {
 			await page.setViewportSize({ width, height: 900 });
