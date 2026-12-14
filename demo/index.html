@@ -29,6 +29,36 @@
 				<a href="./esm.html">esm.sh example</a>
 				<a href="./unpkg.html">unpkg example</a>
 			</nav>
+			<div
+				id="demo-tabs-controls"
+				class="demo-tabs-controls"
+				hidden
+				data-code-label="Code"
+				data-live-label="Live example"
+				data-on-label="On"
+				data-off-label="Off"
+			>
+				<button
+					type="button"
+					aria-pressed="false"
+					aria-label="Use tabs for examples"
+				>
+					Use tabs for examples
+					<span data-tabs-state aria-hidden="true">Off</span>
+				</button>
+				<p>
+					Your choice is saved for other component demos on this site
+					that support tabs.
+				</p>
+			</div>
+			<p
+				id="demo-tabs-status"
+				class="enhancement-status"
+				role="status"
+				hidden
+				data-load-failure-message="Demo tabs could not load. Code and live examples remain available together."
+				data-preference-failure-message="Your browser could not save or read the tabs preference. Your choice still applies on this page."
+			></p>
 		</header>
 
 		<main id="main" tabindex="-1">
@@ -49,7 +79,7 @@
 				and use the arrow keys to scroll wider data.
 			</p>
 			<!-- Basic Example -->
-			<section id="basic-usage">
+			<section id="basic-usage" class="demo-section">
 				<h2>Choose visible columns</h2>
 				<p>
 					Wrap a simple table in <code>&lt;table-modifiable&gt;</code>
@@ -67,8 +97,9 @@
 					from its controls to the button.
 				</p>
 
-				<div class="demo-section">
-					<div class="code-demo-pair">
+				<div class="code-demo-pair">
+					<tabbed-interface data-demo-tabs presentation="linear">
+						<h3 data-demo-tab="code" hidden>Code</h3>
 						<micro-lighter
 							class="code-panel"
 							language="html"
@@ -109,6 +140,7 @@
   &lt;/table&gt;
 <mark>&lt;/table-modifiable&gt;</mark></code></pre>
 						</micro-lighter>
+						<h3 data-demo-tab="live" hidden>Live example</h3>
 						<div class="demo" data-demo-label="Live example">
 							<table-modifiable
 								removable="Name,Email,Phone"
@@ -147,12 +179,12 @@
 								</table>
 							</table-modifiable>
 						</div>
-					</div>
+					</tabbed-interface>
 				</div>
 			</section>
 
 			<!-- Example with start-with -->
-			<section id="initial-columns">
+			<section id="initial-columns" class="demo-section">
 				<h2>Start with fewer columns</h2>
 				<p>
 					Set <code>start-with="Product,Price"</code> to show only
@@ -173,8 +205,9 @@
 					for the full rules.
 				</p>
 
-				<div class="demo-section">
-					<div class="code-demo-pair">
+				<div class="code-demo-pair">
+					<tabbed-interface data-demo-tabs presentation="linear">
+						<h3 data-demo-tab="code" hidden>Code</h3>
 						<micro-lighter
 							class="code-panel"
 							language="html"
@@ -194,6 +227,7 @@
   &lt;/table&gt;
 <mark>&lt;/table-modifiable&gt;</mark></code></pre>
 						</micro-lighter>
+						<h3 data-demo-tab="live" hidden>Live example</h3>
 						<div class="demo" data-demo-label="Live example">
 							<table-modifiable
 								removable="Product,Price,Stock,Category,Supplier"
@@ -241,12 +275,12 @@
 								</table>
 							</table-modifiable>
 						</div>
-					</div>
+					</tabbed-interface>
 				</div>
 			</section>
 
 			<!-- Custom Labels Example -->
-			<section id="french-labels">
+			<section id="french-labels" class="demo-section">
 				<h2>Rewrite or translate labels</h2>
 				<p>
 					Match your application’s vocabulary or translate the button
@@ -259,8 +293,9 @@
 					<code>lang="fr"</code> identifies the French content.
 				</p>
 
-				<div class="demo-section">
-					<div class="code-demo-pair">
+				<div class="code-demo-pair">
+					<tabbed-interface data-demo-tabs presentation="linear">
+						<h3 data-demo-tab="code" hidden>Code</h3>
 						<micro-lighter
 							class="code-panel"
 							language="html"
@@ -268,9 +303,11 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Customized Interface code 3"
+								lang="fr"
+								data-language="html"
+								aria-label="Code de l’interface personnalisée"
 								tabindex="0"
-							><code><mark>&lt;table-modifiable lang="fr"
+							><code><mark>&lt;table-modifiable
   removable="Nom,Courriel,Téléphone,Adresse"
   start-with="Nom,Courriel"
   button-label="Choisir les colonnes"
@@ -283,9 +320,13 @@
   &lt;/table&gt;
 <mark>&lt;/table-modifiable&gt;</mark></code></pre>
 						</micro-lighter>
-						<div class="demo" data-demo-label="Live example">
+						<h3 data-demo-tab="live" hidden>Live example</h3>
+						<div
+							class="demo"
+							data-demo-label="Exemple interactif"
+							lang="fr"
+						>
 							<table-modifiable
-								lang="fr"
 								removable="Nom,Courriel,Téléphone,Adresse"
 								start-with="Nom,Courriel"
 								button-label="Choisir les colonnes"
@@ -330,12 +371,12 @@
 								</table>
 							</table-modifiable>
 						</div>
-					</div>
+					</tabbed-interface>
 				</div>
 			</section>
 
 			<!-- Events Example -->
-			<section id="column-events">
+			<section id="column-events" class="demo-section">
 				<h2>Respond to column changes</h2>
 				<p>
 					Listen to the <code>table-modifiable:change</code> event to
@@ -346,8 +387,9 @@
 					<a href="../README.md#events">event reference</a>.
 				</p>
 
-				<div class="demo-section">
-					<div class="code-demo-pair">
+				<div class="code-demo-pair">
+					<tabbed-interface data-demo-tabs presentation="linear">
+						<h3 data-demo-tab="code" hidden>Code</h3>
 						<micro-lighter
 							class="code-panel"
 							language="html"
@@ -390,6 +432,7 @@ if (eventDemo &amp;&amp; eventLog) {
 }
 &lt;/script&gt;</code></pre>
 						</micro-lighter>
+						<h3 data-demo-tab="live" hidden>Live example</h3>
 						<div class="demo" data-demo-label="Live example">
 							<table-modifiable
 								id="event-demo"
@@ -434,7 +477,7 @@ if (eventDemo &amp;&amp; eventLog) {
 								<p>Toggle columns above to see events:</p>
 							</div>
 						</div>
-					</div>
+					</tabbed-interface>
 				</div>
 			</section>
 
@@ -453,16 +496,20 @@ if (eventDemo &amp;&amp; eventLog) {
 					for the control selectors and a complete stylesheet.
 				</p>
 				<div class="code-demo-pair">
-					<micro-lighter
-						class="code-panel"
-						language="html"
-						controls="copy"
-						data-label="HTML"
-					>
-						<pre
-							aria-label="Custom palette code"
-							tabindex="0"
-						><code>&lt;style&gt;
+					<tabbed-interface data-demo-tabs presentation="linear">
+						<h3 data-demo-tab="code" hidden>Code</h3>
+						<micro-lighter
+							class="code-panel"
+							language="html"
+							controls="copy"
+							data-label="HTML"
+						>
+							<pre
+								lang="fr"
+								data-language="html"
+								aria-label="Code de la palette personnalisée"
+								tabindex="0"
+							><code>&lt;style&gt;
 .custom-controls {
   <mark>--table-modifiable-tool-bg</mark>: #fff;
   <mark>--table-modifiable-tool-color</mark>: #333;
@@ -476,7 +523,7 @@ if (eventDemo &amp;&amp; eventLog) {
   background: #0860ca;
 }
 &lt;/style&gt;
-<mark>&lt;table-modifiable class="custom-controls" lang="fr"
+<mark>&lt;table-modifiable class="custom-controls"
   removable="Nom,Courriel,Téléphone,Adresse"
   start-with="Nom,Courriel"
   button-label="Choisir les colonnes"
@@ -488,55 +535,60 @@ if (eventDemo &amp;&amp; eventLog) {
     &lt;!-- same French table as above --&gt;
   &lt;/table&gt;
 <mark>&lt;/table-modifiable&gt;</mark></code></pre>
-					</micro-lighter>
-					<div class="demo" data-demo-label="Live example">
-						<table-modifiable
-							class="custom-controls"
+						</micro-lighter>
+						<h3 data-demo-tab="live" hidden>Live example</h3>
+						<div
+							class="demo"
+							data-demo-label="Exemple interactif"
 							lang="fr"
-							removable="Nom,Courriel,Téléphone,Adresse"
-							start-with="Nom,Courriel"
-							button-label="Choisir les colonnes"
-							button-aria-label="Choisir les colonnes du personnel"
-							tools-label="Colonnes à afficher"
-							role="region"
-							aria-label="Tableau du personnel"
-							tabindex="0"
 						>
-							<table>
-								<caption>
-									Coordonnées du personnel
-								</caption>
-								<thead>
-									<tr>
-										<th>Nom</th>
-										<th>Courriel</th>
-										<th>Téléphone</th>
-										<th>Adresse</th>
-									</tr>
-								</thead>
-								<tbody>
-									<tr>
-										<td>Alice Anderson</td>
-										<td>alice@example.com</td>
-										<td>555-0101</td>
-										<td>123 Oak St</td>
-									</tr>
-									<tr>
-										<td>Bob Brown</td>
-										<td>bob@example.com</td>
-										<td>555-0202</td>
-										<td>456 Pine Ave</td>
-									</tr>
-									<tr>
-										<td>Carol Clark</td>
-										<td>carol@example.com</td>
-										<td>555-0303</td>
-										<td>789 Elm Rd</td>
-									</tr>
-								</tbody>
-							</table>
-						</table-modifiable>
-					</div>
+							<table-modifiable
+								class="custom-controls"
+								removable="Nom,Courriel,Téléphone,Adresse"
+								start-with="Nom,Courriel"
+								button-label="Choisir les colonnes"
+								button-aria-label="Choisir les colonnes du personnel"
+								tools-label="Colonnes à afficher"
+								role="region"
+								aria-label="Tableau du personnel"
+								tabindex="0"
+							>
+								<table>
+									<caption>
+										Coordonnées du personnel
+									</caption>
+									<thead>
+										<tr>
+											<th>Nom</th>
+											<th>Courriel</th>
+											<th>Téléphone</th>
+											<th>Adresse</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr>
+											<td>Alice Anderson</td>
+											<td>alice@example.com</td>
+											<td>555-0101</td>
+											<td>123 Oak St</td>
+										</tr>
+										<tr>
+											<td>Bob Brown</td>
+											<td>bob@example.com</td>
+											<td>555-0202</td>
+											<td>456 Pine Ave</td>
+										</tr>
+										<tr>
+											<td>Carol Clark</td>
+											<td>carol@example.com</td>
+											<td>555-0303</td>
+											<td>789 Elm Rd</td>
+										</tr>
+									</tbody>
+								</table>
+							</table-modifiable>
+						</div>
+					</tabbed-interface>
 				</div>
 			</section>
 
