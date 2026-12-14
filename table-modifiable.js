@@ -24,7 +24,11 @@ const CONTROL_DATA_ATTRIBUTE = 'data-table-modifiable-control';
  * @attr {string} button-aria-label - Accessible label for the toggle button (optional, defaults to button-label)
  * @attr {string} tools-label - Label for the tools popover heading (default: "Show/Hide Columns")
  *
- * @fires table-modifiable:change - Fired when a column visibility is toggled
+ * Reflected properties return authored strings or null. Setting null, undefined,
+ * or an empty string removes the attribute. Labels update in place; column-list
+ * changes rebuild controls. Detached upgrades replay properties without rendering.
+ *
+ * @fires table-modifiable:change - Bubbles after an accepted checkbox change; not composed or cancelable
  *
  * @cssprop --table-modifiable-tool-bg - Background color for the modification tools
  * @cssprop --table-modifiable-tool-color - Text color for the modification tools
@@ -100,18 +104,19 @@ export class TableModifiableElement extends HTMLElement {
 		this._initialized = false;
 		this._handleChange = null;
 		this._columnIndexCache = new Map();
+		this._cellDisplays = new Map();
 		this._pendingInitFrame = null;
 		this._mutationObserver = null;
 		this._suppressMutationObserver = false;
-	}
 
-	connectedCallback() {
 		this._upgradeProperty('removable');
 		this._upgradeProperty('startWith');
 		this._upgradeProperty('buttonLabel');
 		this._upgradeProperty('buttonAriaLabel');
 		this._upgradeProperty('toolsLabel');
+	}
 
+	connectedCallback() {
 		this._setupMutationObserver();
 		this._scheduleInitialization();
 	}
@@ -129,6 +134,16 @@ export class TableModifiableElement extends HTMLElement {
 
 	attributeChangedCallback(name, oldValue, newValue) {
 		if (oldValue === newValue) {
+			return;
+		}
+		if (
+			name === 'button-label' ||
+			name === 'button-aria-label' ||
+			name === 'tools-label'
+		) {
+			if (this.isConnected && this._initialized) {
+				this._updateLabels();
+			}
 			return;
 		}
 		this._scheduleInitialization();
@@ -208,6 +223,20 @@ export class TableModifiableElement extends HTMLElement {
 	}
 
 	_cleanup() {
+		for (const [cell, display] of this._cellDisplays) {
+			if (
+				cell.style.display === display.appliedValue &&
+				cell.style.getPropertyPriority('display') ===
+					display.appliedPriority
+			) {
+				cell.style.setProperty(
+					'display',
+					display.value,
+					display.priority,
+				);
+			}
+		}
+		this._cellDisplays.clear();
 		if (this._handleChange && this._toolsElement) {
 			this._toolsElement.removeEventListener(
 				'change',
@@ -228,20 +257,25 @@ export class TableModifiableElement extends HTMLElement {
 		this._initialized = false;
 	}
 
-	_createTools(removableColumns, startWithColumns) {
+	_updateLabels() {
 		const buttonLabel = this.getAttribute('button-label') || 'Modify Table';
-		const buttonAriaLabel =
-			this.getAttribute('button-aria-label') || buttonLabel;
-		const toolsLabel =
-			this.getAttribute('tools-label') || 'Show/Hide Columns';
+		this._toggleButton.textContent = buttonLabel;
+		this._toggleButton.setAttribute(
+			'aria-label',
+			this.getAttribute('button-aria-label') || buttonLabel,
+		);
+		this._toolsElement.querySelector(
+			'.modification-tools-heading',
+		).textContent = this.getAttribute('tools-label') || 'Show/Hide Columns';
+	}
+
+	_createTools(removableColumns, startWithColumns) {
 		const popoverId = `popover-${TableModifiableElement._getUniqueId()}`;
 
 		// Create the toggle button
 		const button = document.createElement('button');
 		button.type = 'button';
 		button.className = 'modification-tools-toggle';
-		button.textContent = buttonLabel;
-		button.setAttribute('aria-label', buttonAriaLabel);
 		button.setAttribute('popovertarget', popoverId);
 		button.setAttribute(CONTROL_DATA_ATTRIBUTE, 'true');
 
@@ -254,7 +288,6 @@ export class TableModifiableElement extends HTMLElement {
 
 		const heading = document.createElement('span');
 		heading.className = 'modification-tools-heading';
-		heading.textContent = toolsLabel;
 		popover.appendChild(heading);
 
 		const ul = document.createElement('ul');
@@ -301,6 +334,7 @@ export class TableModifiableElement extends HTMLElement {
 
 		this._toggleButton = button;
 		this._toolsElement = popover;
+		this._updateLabels();
 
 		// Build column index cache and trigger initial visibility
 		const headerRow = this._table.querySelector('thead tr');
@@ -396,16 +430,35 @@ export class TableModifiableElement extends HTMLElement {
 		// Toggle the header cell
 		const headerRow = this._table.querySelector('thead tr');
 		if (headerRow?.children[columnIndex]) {
-			headerRow.children[columnIndex].style.display = displayValue;
+			this._setCellDisplay(headerRow.children[columnIndex], displayValue);
 		}
 
 		// Toggle all cells in this column across all body rows
 		const rows = this._table.querySelectorAll('tbody tr');
 		for (const row of rows) {
 			if (row.children[columnIndex]) {
-				row.children[columnIndex].style.display = displayValue;
+				this._setCellDisplay(row.children[columnIndex], displayValue);
 			}
 		}
+	}
+
+	_setCellDisplay(cell, value) {
+		let display = this._cellDisplays.get(cell);
+		if (
+			!display ||
+			cell.style.display !== display.appliedValue ||
+			cell.style.getPropertyPriority('display') !==
+				display.appliedPriority
+		) {
+			display = {
+				value: cell.style.display,
+				priority: cell.style.getPropertyPriority('display'),
+			};
+			this._cellDisplays.set(cell, display);
+		}
+		cell.style.setProperty('display', value);
+		display.appliedValue = cell.style.display;
+		display.appliedPriority = cell.style.getPropertyPriority('display');
 	}
 
 	_scheduleInitialization() {
