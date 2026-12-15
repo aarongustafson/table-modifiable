@@ -3,6 +3,9 @@ import { test, expect } from '@playwright/test';
 import { serveDemo } from './demo-fixture.js';
 
 const root = new URL('../../', import.meta.url);
+const packageJSON = JSON.parse(
+	await readFile(new URL('package.json', root), 'utf8'),
+);
 const source = await readFile(new URL('table-modifiable.js', root), 'utf8');
 const definition = await readFile(new URL('define.js', root), 'utf8');
 
@@ -19,7 +22,7 @@ for (const name of ['index.html', 'esm.html', 'unpkg.html']) {
 				),
 		});
 		await page.route(
-			'https://esm.sh/@aarongustafson/table-modifiable@1.1.3/table-modifiable.js?bundle&target=es2022',
+			`https://esm.sh/@aarongustafson/table-modifiable@${packageJSON.version}/table-modifiable.js?bundle&target=es2022`,
 			(route) =>
 				route.fulfill({ contentType: 'text/javascript', body: source }),
 		);
