@@ -31,6 +31,7 @@ const read = (path) =>
 	readFile(new URL(`../../${path}`, import.meta.url), 'utf8');
 const source = await read('table-modifiable.js');
 const definition = await read('define.js');
+const packageJSON = JSON.parse(await read('package.json'));
 const tokens = [
 	'Canvas',
 	'CanvasText',
@@ -148,7 +149,7 @@ async function measurements(locator) {
 
 async function demo(page, name = 'index.html') {
 	await page.route(
-		'https://esm.sh/@aarongustafson/table-modifiable@1.1.3/table-modifiable.js?bundle&target=es2022',
+		`https://esm.sh/@aarongustafson/table-modifiable@${packageJSON.version}/table-modifiable.js?bundle&target=es2022`,
 		(route) =>
 			route.fulfill({ contentType: 'text/javascript', body: source }),
 	);
