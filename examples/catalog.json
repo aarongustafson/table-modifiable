@@ -1,0 +1,213 @@
+{
+	"schemaVersion": 1,
+	"repository": "aarongustafson/table-modifiable",
+	"component": {
+		"package": "@aarongustafson/table-modifiable",
+		"tagName": "table-modifiable",
+		"registrationExport": "./define.js",
+		"version": "1.2.0"
+	},
+	"styles": "table-modifiable:not([hidden]) {\n\tdisplay: block;\n\tmax-inline-size: 100%;\n\toverflow-x: auto;\n}\n\ntable {\n\tinline-size: 100%;\n\tmin-inline-size: 28rem;\n\tborder-collapse: collapse;\n\tmargin-block: 1rem;\n\tbackground: Canvas;\n\tcolor: CanvasText;\n}\n\ncaption {\n\ttext-align: start;\n\tfont-weight: bold;\n\tpadding-block-end: 0.5rem;\n}\n\nth,\ntd {\n\tborder: 1px solid currentColor;\n\tpadding: 0.75rem;\n\ttext-align: start;\n\tbackground: Canvas;\n\tcolor: CanvasText;\n}\n\nth,\ntbody tr:nth-child(even) > td {\n\tbackground: Canvas;\n\tbackground: color-mix(in srgb, Canvas 95%, CanvasText);\n}\n\n.modification-tools-toggle {\n\tmax-inline-size: 100%;\n\tbackground-color: Canvas;\n\tbackground-image: linear-gradient(ButtonFace, ButtonFace);\n\tcolor: ButtonText;\n\tborder: 1px solid currentColor;\n\tpadding: 0.5rem 1rem;\n\tborder-radius: 0.25rem;\n\tfont: inherit;\n\tcursor: pointer;\n}\n\n.modification-tools {\n\tbackground-color: Canvas;\n\tbackground-image: linear-gradient(\n\t\tvar(--table-modifiable-tool-bg, Canvas),\n\t\tvar(--table-modifiable-tool-bg, Canvas)\n\t);\n\tcolor: var(--table-modifiable-tool-color, CanvasText);\n\tpadding: 0.5rem;\n\tborder: 1px solid currentColor;\n\tborder-radius: 0.375rem;\n\tinline-size: max-content;\n\tmin-inline-size: min(16rem, calc(100vw - 1rem));\n\tmax-inline-size: calc(100vw - 1rem);\n\tmax-block-size: calc(100dvb - 2rem);\n\toverflow: auto;\n}\n\n.modification-tools-heading {\n\tfont-weight: bold;\n\tdisplay: block;\n\tmargin-block-end: 0.75rem;\n\tfont-size: 1.1rem;\n}\n\n.modification-tools ul {\n\tlist-style: none;\n\tpadding: 0;\n\tmargin: 0;\n\tdisplay: flex;\n\tflex-direction: column;\n\tgap: 0.5rem;\n}\n\n.modification-tools li {\n\tmargin: 0;\n}\n\n.modification-tools label {\n\tdisplay: flex;\n\talign-items: start;\n\tgap: 0.5rem;\n\tmin-block-size: 2.75rem;\n\tpadding: 0.25rem;\n\tmargin: 0;\n\tcursor: pointer;\n}\n\n.modification-tools label:hover {\n\tbackground: color-mix(in srgb, currentColor 5%, transparent);\n}\n\n.modification-tools input[type='checkbox'] {\n\tflex: 0 0 auto;\n\tmargin-block-start: 0.4em;\n\tcursor: pointer;\n}\n\n.event-log {\n\tbackground-color: Canvas;\n\tbackground-image: linear-gradient(Field, Field);\n\tcolor: FieldText;\n\tborder: 1px solid currentColor;\n\tpadding: 1rem;\n\tmargin-block-start: 1rem;\n\tborder-radius: 0.25rem;\n\tmax-block-size: 20rem;\n\toverflow: auto;\n}\n\n.event-log h3 {\n\tmargin-block-start: 0;\n}\n\nbody[data-demo-page='full'] .event-log pre {\n\tbackground: transparent;\n\tcolor: inherit;\n\tpadding: 0.5rem 0;\n\tmargin: 0.5rem 0;\n}\n\n@media (forced-colors: active), (prefers-contrast: more) {\n\t.modification-tools label:hover {\n\t\tbackground: transparent;\n\t}\n}\n",
+	"publicFiles": [
+		"table-modifiable.js",
+		"define.js",
+		"index.js",
+		"custom-elements.json"
+	],
+	"examples": [
+		{
+			"id": "basic-usage",
+			"title": "Choose visible columns",
+			"description": "<p>\n\tWrap a simple table in <code>&lt;table-modifiable&gt;</code>\n\tand list the headers people can toggle in\n\t<code>removable</code>. Names must match the first header row’s trimmed text\n\texactly, including case. Use unique names and matching body cells, without\n\t<code>colspan</code> or <code>rowspan</code>.\n</p>\n<p>\n\tAll columns start visible here. Open “Modify Table,” use Tab to reach a\n\tcheckbox, and press Space to hide or show its column. The component rejects\n\tunchecking the last checked checkbox. Press Escape to close the popover and\n\treturn focus from its controls to the button.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": { "code": "Basic Usage code 1", "live": "Live example" },
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<table-modifiable\n  removable=\"Name,Email,Phone\"\n  role=\"region\"\n  aria-label=\"Contact table\"\n  tabindex=\"0\"\n>\n  <table>\n    <caption>\n      Contact directory\n    </caption>\n    <thead>\n      <tr>\n        <th>Name</th>\n        <th>Email</th>\n        <th>Phone</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td>John Doe</td>\n        <td>john@example.com</td>\n        <td>555-1234</td>\n      </tr>\n      <!-- rows continue -->\n    </tbody>\n  </table>\n</table-modifiable>",
+					"marked": "<mark>&lt;table-modifiable\n  removable=&quot;Name,Email,Phone&quot;\n  role=&quot;region&quot;\n  aria-label=&quot;Contact table&quot;\n  tabindex=&quot;0&quot;\n&gt;</mark>\n  &lt;table&gt;\n    &lt;caption&gt;\n      Contact directory\n    &lt;/caption&gt;\n    &lt;thead&gt;\n      &lt;tr&gt;\n        &lt;th&gt;Name&lt;/th&gt;\n        &lt;th&gt;Email&lt;/th&gt;\n        &lt;th&gt;Phone&lt;/th&gt;\n      &lt;/tr&gt;\n    &lt;/thead&gt;\n    &lt;tbody&gt;\n      &lt;tr&gt;\n        &lt;td&gt;John Doe&lt;/td&gt;\n        &lt;td&gt;john@example.com&lt;/td&gt;\n        &lt;td&gt;555-1234&lt;/td&gt;\n      &lt;/tr&gt;\n      &lt;!-- rows continue --&gt;\n    &lt;/tbody&gt;\n  &lt;/table&gt;\n<mark>&lt;/table-modifiable&gt;</mark>"
+				}
+			],
+			"html": "<table-modifiable\n\tremovable=\"Name,Email,Phone\"\n\trole=\"region\"\n\taria-label=\"Contact table\"\n\ttabindex=\"0\"\n>\n\t<table>\n\t\t<caption>\n\t\t\tContact directory\n\t\t</caption>\n\t\t<thead>\n\t\t\t<tr>\n\t\t\t\t<th>Name</th>\n\t\t\t\t<th>Email</th>\n\t\t\t\t<th>Phone</th>\n\t\t\t</tr>\n\t\t</thead>\n\t\t<tbody>\n\t\t\t<tr>\n\t\t\t\t<td>John Doe</td>\n\t\t\t\t<td>john@example.com</td>\n\t\t\t\t<td>555-1234</td>\n\t\t\t</tr>\n\t\t\t<!-- rows continue -->\n\t\t\t<tr>\n\t\t\t\t<td>Jane Smith</td>\n\t\t\t\t<td>jane@example.com</td>\n\t\t\t\t<td>555-5678</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td>Bob Johnson</td>\n\t\t\t\t<td>bob@example.com</td>\n\t\t\t\t<td>555-9012</td>\n\t\t\t</tr>\n\t\t</tbody>\n\t</table>\n</table-modifiable>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "initial-columns",
+			"title": "Start with fewer columns",
+			"description": "<p>\n\tSet <code>start-with=\"Product,Price\"</code> to show only those removable\n\tcolumns after enhancement. Stock, Category, and Supplier remain available in\n\tthe popover. Without JavaScript, all five columns stay visible.\n</p>\n<p>\n\tChoose at least one valid removable header name. The last-checkbox safeguard\n\tapplies to user changes, not initial configuration: an unmatched\n\t<code>start-with</code> list can hide every removable column. Hiding changes\n\tpresentation, not access to data, and doesn’t hide footer cells. See\n\t<a href=\"../README.md#table-requirements-and-behavior\"\n\t\t>table requirements and behavior</a\n\t>\n\tfor the full rules.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Hiding Columns by Default code 2",
+				"live": "Live example"
+			},
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<table-modifiable\n  removable=\"Product,Price,Stock,Category,Supplier\"\n  start-with=\"Product,Price\"\n  role=\"region\"\n  aria-label=\"Product table\"\n  tabindex=\"0\"\n>\n  <table>\n    <caption>\n      Product pricing and stock\n    </caption>\n    <thead>\n      <tr>\n        <th>Product</th>\n        <th>Price</th>\n        <th>Stock</th>\n        <th>Category</th>\n        <th>Supplier</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td>Widget</td>\n        <td>$9.99</td>\n        <td>42</td>\n        <td>Tools</td>\n        <td>Acme Corp</td>\n      </tr>\n      <!-- rows continue -->\n    </tbody>\n  </table>\n</table-modifiable>",
+					"marked": "<mark>&lt;table-modifiable\n  removable=&quot;Product,Price,Stock,Category,Supplier&quot;\n  start-with=&quot;Product,Price&quot;\n  role=&quot;region&quot;\n  aria-label=&quot;Product table&quot;\n  tabindex=&quot;0&quot;\n&gt;</mark>\n  &lt;table&gt;\n    &lt;caption&gt;\n      Product pricing and stock\n    &lt;/caption&gt;\n    &lt;thead&gt;\n      &lt;tr&gt;\n        &lt;th&gt;Product&lt;/th&gt;\n        &lt;th&gt;Price&lt;/th&gt;\n        &lt;th&gt;Stock&lt;/th&gt;\n        &lt;th&gt;Category&lt;/th&gt;\n        &lt;th&gt;Supplier&lt;/th&gt;\n      &lt;/tr&gt;\n    &lt;/thead&gt;\n    &lt;tbody&gt;\n      &lt;tr&gt;\n        &lt;td&gt;Widget&lt;/td&gt;\n        &lt;td&gt;$9.99&lt;/td&gt;\n        &lt;td&gt;42&lt;/td&gt;\n        &lt;td&gt;Tools&lt;/td&gt;\n        &lt;td&gt;Acme Corp&lt;/td&gt;\n      &lt;/tr&gt;\n      &lt;!-- rows continue --&gt;\n    &lt;/tbody&gt;\n  &lt;/table&gt;\n<mark>&lt;/table-modifiable&gt;</mark>"
+				}
+			],
+			"html": "<table-modifiable\n\tremovable=\"Product,Price,Stock,Category,Supplier\"\n\tstart-with=\"Product,Price\"\n\trole=\"region\"\n\taria-label=\"Product table\"\n\ttabindex=\"0\"\n>\n\t<table>\n\t\t<caption>\n\t\t\tProduct pricing and stock\n\t\t</caption>\n\t\t<thead>\n\t\t\t<tr>\n\t\t\t\t<th>Product</th>\n\t\t\t\t<th>Price</th>\n\t\t\t\t<th>Stock</th>\n\t\t\t\t<th>Category</th>\n\t\t\t\t<th>Supplier</th>\n\t\t\t</tr>\n\t\t</thead>\n\t\t<tbody>\n\t\t\t<tr>\n\t\t\t\t<td>Widget</td>\n\t\t\t\t<td>$9.99</td>\n\t\t\t\t<td>42</td>\n\t\t\t\t<td>Tools</td>\n\t\t\t\t<td>Acme Corp</td>\n\t\t\t</tr>\n\t\t\t<!-- rows continue -->\n\t\t\t<tr>\n\t\t\t\t<td>Gadget</td>\n\t\t\t\t<td>$19.99</td>\n\t\t\t\t<td>15</td>\n\t\t\t\t<td>Electronics</td>\n\t\t\t\t<td>Tech Supply</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td>Doohickey</td>\n\t\t\t\t<td>$4.99</td>\n\t\t\t\t<td>128</td>\n\t\t\t\t<td>Parts</td>\n\t\t\t\t<td>Parts Plus</td>\n\t\t\t</tr>\n\t\t</tbody>\n\t</table>\n</table-modifiable>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "french-labels",
+			"title": "Rewrite or translate labels",
+			"description": "<p>\n\tMatch your application’s vocabulary or translate the button and panel labels\n\tusing the\n\t<code>button-label</code>, <code>button-aria-label</code>, and\n\t<code>tools-label</code> attributes. Here, the longer button name includes\n\tthe visible “Choisir les colonnes” label. Translate the headers, caption,\n\tand region name too, and keep both column lists matched to the headers.\n\t<code>lang=\"fr\"</code> identifies the French content.\n</p>\n",
+			"lang": "fr",
+			"dir": "ltr",
+			"labels": {
+				"code": "Code de l’interface personnalisée",
+				"live": "Exemple interactif"
+			},
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<table-modifiable\n  removable=\"Nom,Courriel,Téléphone,Adresse\"\n  start-with=\"Nom,Courriel\"\n  button-label=\"Choisir les colonnes\"\n  button-aria-label=\"Choisir les colonnes du personnel\"\n  tools-label=\"Colonnes à afficher\"\n  role=\"region\"\n  aria-label=\"Tableau du personnel\"\n  tabindex=\"0\"\n>\n  <table>\n    <caption>\n      Coordonnées du personnel\n    </caption>\n    <thead>\n      <tr>\n        <th>Nom</th>\n        <th>Courriel</th>\n        <th>Téléphone</th>\n        <th>Adresse</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td>Alice Anderson</td>\n        <td>alice@example.com</td>\n        <td>555-0101</td>\n        <td>123 Oak St</td>\n      </tr>\n      <!-- rows continue -->\n    </tbody>\n  </table>\n</table-modifiable>",
+					"marked": "<mark>&lt;table-modifiable\n  removable=&quot;Nom,Courriel,Téléphone,Adresse&quot;\n  start-with=&quot;Nom,Courriel&quot;\n  button-label=&quot;Choisir les colonnes&quot;\n  button-aria-label=&quot;Choisir les colonnes du personnel&quot;\n  tools-label=&quot;Colonnes à afficher&quot;\n  role=&quot;region&quot;\n  aria-label=&quot;Tableau du personnel&quot;\n  tabindex=&quot;0&quot;\n&gt;</mark>\n  &lt;table&gt;\n    &lt;caption&gt;\n      Coordonnées du personnel\n    &lt;/caption&gt;\n    &lt;thead&gt;\n      &lt;tr&gt;\n        &lt;th&gt;Nom&lt;/th&gt;\n        &lt;th&gt;Courriel&lt;/th&gt;\n        &lt;th&gt;Téléphone&lt;/th&gt;\n        &lt;th&gt;Adresse&lt;/th&gt;\n      &lt;/tr&gt;\n    &lt;/thead&gt;\n    &lt;tbody&gt;\n      &lt;tr&gt;\n        &lt;td&gt;Alice Anderson&lt;/td&gt;\n        &lt;td&gt;alice@example.com&lt;/td&gt;\n        &lt;td&gt;555-0101&lt;/td&gt;\n        &lt;td&gt;123 Oak St&lt;/td&gt;\n      &lt;/tr&gt;\n      &lt;!-- rows continue --&gt;\n    &lt;/tbody&gt;\n  &lt;/table&gt;\n<mark>&lt;/table-modifiable&gt;</mark>"
+				}
+			],
+			"html": "<table-modifiable\n\tremovable=\"Nom,Courriel,Téléphone,Adresse\"\n\tstart-with=\"Nom,Courriel\"\n\tbutton-label=\"Choisir les colonnes\"\n\tbutton-aria-label=\"Choisir les colonnes du personnel\"\n\ttools-label=\"Colonnes à afficher\"\n\trole=\"region\"\n\taria-label=\"Tableau du personnel\"\n\ttabindex=\"0\"\n>\n\t<table>\n\t\t<caption>\n\t\t\tCoordonnées du personnel\n\t\t</caption>\n\t\t<thead>\n\t\t\t<tr>\n\t\t\t\t<th>Nom</th>\n\t\t\t\t<th>Courriel</th>\n\t\t\t\t<th>Téléphone</th>\n\t\t\t\t<th>Adresse</th>\n\t\t\t</tr>\n\t\t</thead>\n\t\t<tbody>\n\t\t\t<tr>\n\t\t\t\t<td>Alice Anderson</td>\n\t\t\t\t<td>alice@example.com</td>\n\t\t\t\t<td>555-0101</td>\n\t\t\t\t<td>123 Oak St</td>\n\t\t\t</tr>\n\t\t\t<!-- rows continue -->\n\t\t\t<tr>\n\t\t\t\t<td>Bob Brown</td>\n\t\t\t\t<td>bob@example.com</td>\n\t\t\t\t<td>555-0202</td>\n\t\t\t\t<td>456 Pine Ave</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td>Carol Clark</td>\n\t\t\t\t<td>carol@example.com</td>\n\t\t\t\t<td>555-0303</td>\n\t\t\t\t<td>789 Elm Rd</td>\n\t\t\t</tr>\n\t\t</tbody>\n\t</table>\n</table-modifiable>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "column-events",
+			"title": "Respond to column changes",
+			"description": "<p>\n\tListen to the <code>table-modifiable:change</code> event to record accepted\n\tcheckbox changes. This log keeps the last five events and displays column\n\ttext as text, not HTML. Initial hiding, rebuilds, and rejected attempts to\n\tuncheck the last checked checkbox don’t emit events. See the\n\t<a href=\"../README.md#events\">event reference</a>.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Event Listener Demo code 4",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "example.html",
+				"behavior": { "file": "behavior.js", "export": "mount" }
+			},
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<table-modifiable\n  id=\"event-demo\"\n  removable=\"First Name,Last Name,Department\"\n  role=\"region\"\n  aria-label=\"Event example table\"\n  tabindex=\"0\"\n>\n  <table>\n    <caption>\n      Staff departments\n    </caption>\n    <thead>\n      <tr>\n        <th>First Name</th>\n        <th>Last Name</th>\n        <th>Department</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td>Alice</td>\n        <td>Anderson</td>\n        <td>Engineering</td>\n      </tr>\n      <!-- rows continue -->\n    </tbody>\n  </table>\n</table-modifiable>\n\n<div class=\"event-log\" id=\"event-log\">\n  <h3>Event Log</h3>\n  <p>Toggle columns above to see events:</p>\n</div>",
+					"marked": "<mark>&lt;table-modifiable\n  id=&quot;event-demo&quot;\n  removable=&quot;First Name,Last Name,Department&quot;\n  role=&quot;region&quot;\n  aria-label=&quot;Event example table&quot;\n  tabindex=&quot;0&quot;\n&gt;</mark>\n  &lt;table&gt;\n    &lt;caption&gt;\n      Staff departments\n    &lt;/caption&gt;\n    &lt;thead&gt;\n      &lt;tr&gt;\n        &lt;th&gt;First Name&lt;/th&gt;\n        &lt;th&gt;Last Name&lt;/th&gt;\n        &lt;th&gt;Department&lt;/th&gt;\n      &lt;/tr&gt;\n    &lt;/thead&gt;\n    &lt;tbody&gt;\n      &lt;tr&gt;\n        &lt;td&gt;Alice&lt;/td&gt;\n        &lt;td&gt;Anderson&lt;/td&gt;\n        &lt;td&gt;Engineering&lt;/td&gt;\n      &lt;/tr&gt;\n      &lt;!-- rows continue --&gt;\n    &lt;/tbody&gt;\n  &lt;/table&gt;\n<mark>&lt;/table-modifiable&gt;</mark>\n\n&lt;div class=&quot;event-log&quot; id=&quot;event-log&quot;&gt;\n  &lt;h3&gt;Event Log&lt;/h3&gt;\n  &lt;p&gt;Toggle columns above to see events:&lt;/p&gt;\n&lt;/div&gt;"
+				},
+				{
+					"file": "behavior.js",
+					"language": "javascript",
+					"code": "export function mount(root) {\n  const table = root.querySelector('#event-demo');\n  const log = root.querySelector('#event-log');\n  const record = (event) => {\n    const pre = document.createElement('pre');\n    pre.textContent = JSON.stringify(\n      {\n        column: event.detail.column,\n        visible: event.detail.visible,\n        timestamp: new Date().toLocaleTimeString(),\n      },\n      null,\n      2,\n    );\n    log.appendChild(pre);\n    const entries = log.querySelectorAll('pre');\n    if (entries.length > 5) entries[0].remove();\n  };\n  table.addEventListener('table-modifiable:change', record);\n  return () => table.removeEventListener('table-modifiable:change', record);\n}",
+					"marked": "<mark>export function mount(root) {\n  const table = root.querySelector('#event-demo');\n  const log = root.querySelector('#event-log');\n  const record = (event) =&gt; {\n    const pre = document.createElement('pre');\n    pre.textContent = JSON.stringify(\n      {\n        column: event.detail.column,\n        visible: event.detail.visible,\n        timestamp: new Date().toLocaleTimeString(),\n      },\n      null,\n      2,\n    );\n    log.appendChild(pre);\n    const entries = log.querySelectorAll('pre');\n    if (entries.length &gt; 5) entries[0].remove();\n  };\n  table.addEventListener('table-modifiable:change', record);\n  return () =&gt; table.removeEventListener('table-modifiable:change', record);\n}</mark>"
+				}
+			],
+			"html": "<table-modifiable\n\tid=\"event-demo\"\n\tremovable=\"First Name,Last Name,Department\"\n\trole=\"region\"\n\taria-label=\"Event example table\"\n\ttabindex=\"0\"\n>\n\t<table>\n\t\t<caption>\n\t\t\tStaff departments\n\t\t</caption>\n\t\t<thead>\n\t\t\t<tr>\n\t\t\t\t<th>First Name</th>\n\t\t\t\t<th>Last Name</th>\n\t\t\t\t<th>Department</th>\n\t\t\t</tr>\n\t\t</thead>\n\t\t<tbody>\n\t\t\t<tr>\n\t\t\t\t<td>Alice</td>\n\t\t\t\t<td>Anderson</td>\n\t\t\t\t<td>Engineering</td>\n\t\t\t</tr>\n\t\t\t<!-- rows continue -->\n\t\t\t<tr>\n\t\t\t\t<td>Bob</td>\n\t\t\t\t<td>Brown</td>\n\t\t\t\t<td>Sales</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td>Carol</td>\n\t\t\t\t<td>Clark</td>\n\t\t\t\t<td>Marketing</td>\n\t\t\t</tr>\n\t\t</tbody>\n\t</table>\n</table-modifiable>\n\n<div class=\"event-log\" id=\"event-log\">\n\t<h3>Event Log</h3>\n\t<p>Toggle columns above to see events:</p>\n</div>\n",
+			"styles": "",
+			"behavior": "export function mount(root) {\n\tconst table = root.querySelector('#event-demo');\n\tconst log = root.querySelector('#event-log');\n\tconst record = (event) => {\n\t\tconst pre = document.createElement('pre');\n\t\tpre.textContent = JSON.stringify(\n\t\t\t{\n\t\t\t\tcolumn: event.detail.column,\n\t\t\t\tvisible: event.detail.visible,\n\t\t\t\ttimestamp: new Date().toLocaleTimeString(),\n\t\t\t},\n\t\t\tnull,\n\t\t\t2,\n\t\t);\n\t\tlog.appendChild(pre);\n\t\tconst entries = log.querySelectorAll('pre');\n\t\tif (entries.length > 5) entries[0].remove();\n\t};\n\ttable.addEventListener('table-modifiable:change', record);\n\treturn () => table.removeEventListener('table-modifiable:change', record);\n}\n",
+			"behaviorPath": "../examples/column-events/behavior.js"
+		},
+		{
+			"id": "custom-palette",
+			"title": "Add an optional palette",
+			"description": "<p>\n\tThese are the same French labels with a blue button and a light popover. Set\n\tforeground and background together. Changing labels doesn’t require changing\n\tcolors.\n</p>\n<p>\n\tThe component injects no CSS. The custom properties below work because\n\t<a href=\"./styles.css\">this page’s CSS</a>\n\tconsumes them. See the\n\t<a href=\"../README.md#styling\">styling reference</a>\n\tfor the control selectors and a complete stylesheet.\n</p>\n",
+			"lang": "fr",
+			"dir": "ltr",
+			"labels": {
+				"code": "Code de la palette personnalisée",
+				"live": "Exemple interactif"
+			},
+			"live": { "html": "example.html", "styles": ["styles.css"] },
+			"sources": [
+				{
+					"file": "styles.css",
+					"language": "css",
+					"code": ".custom-controls {\n  --table-modifiable-tool-bg: #fff;\n  --table-modifiable-tool-color: #333;\n  color-scheme: light;\n}\n\n.custom-controls .modification-tools-toggle {\n  background: #0969da;\n  color: #fff;\n}\n\n.custom-controls .modification-tools-toggle:hover {\n  background: #0860ca;\n}",
+					"marked": "<mark>.custom-controls {\n  --table-modifiable-tool-bg: #fff;\n  --table-modifiable-tool-color: #333;\n  color-scheme: light;\n}\n\n.custom-controls .modification-tools-toggle {\n  background: #0969da;\n  color: #fff;\n}\n\n.custom-controls .modification-tools-toggle:hover {\n  background: #0860ca;\n}</mark>"
+				},
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<table-modifiable\n  class=\"custom-controls\"\n  removable=\"Nom,Courriel,Téléphone,Adresse\"\n  start-with=\"Nom,Courriel\"\n  button-label=\"Choisir les colonnes\"\n  button-aria-label=\"Choisir les colonnes du personnel\"\n  tools-label=\"Colonnes à afficher\"\n  role=\"region\"\n  aria-label=\"Tableau du personnel\"\n  tabindex=\"0\"\n>\n  <table>\n    <caption>\n      Coordonnées du personnel\n    </caption>\n    <thead>\n      <tr>\n        <th>Nom</th>\n        <th>Courriel</th>\n        <th>Téléphone</th>\n        <th>Adresse</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td>Alice Anderson</td>\n        <td>alice@example.com</td>\n        <td>555-0101</td>\n        <td>123 Oak St</td>\n      </tr>\n      <!-- rows continue -->\n    </tbody>\n  </table>\n</table-modifiable>",
+					"marked": "<mark>&lt;table-modifiable\n  class=&quot;custom-controls&quot;\n  removable=&quot;Nom,Courriel,Téléphone,Adresse&quot;\n  start-with=&quot;Nom,Courriel&quot;\n  button-label=&quot;Choisir les colonnes&quot;\n  button-aria-label=&quot;Choisir les colonnes du personnel&quot;\n  tools-label=&quot;Colonnes à afficher&quot;\n  role=&quot;region&quot;\n  aria-label=&quot;Tableau du personnel&quot;\n  tabindex=&quot;0&quot;\n&gt;</mark>\n  &lt;table&gt;\n    &lt;caption&gt;\n      Coordonnées du personnel\n    &lt;/caption&gt;\n    &lt;thead&gt;\n      &lt;tr&gt;\n        &lt;th&gt;Nom&lt;/th&gt;\n        &lt;th&gt;Courriel&lt;/th&gt;\n        &lt;th&gt;Téléphone&lt;/th&gt;\n        &lt;th&gt;Adresse&lt;/th&gt;\n      &lt;/tr&gt;\n    &lt;/thead&gt;\n    &lt;tbody&gt;\n      &lt;tr&gt;\n        &lt;td&gt;Alice Anderson&lt;/td&gt;\n        &lt;td&gt;alice@example.com&lt;/td&gt;\n        &lt;td&gt;555-0101&lt;/td&gt;\n        &lt;td&gt;123 Oak St&lt;/td&gt;\n      &lt;/tr&gt;\n      &lt;!-- rows continue --&gt;\n    &lt;/tbody&gt;\n  &lt;/table&gt;\n<mark>&lt;/table-modifiable&gt;</mark>"
+				}
+			],
+			"html": "<table-modifiable\n\tclass=\"custom-controls\"\n\tremovable=\"Nom,Courriel,Téléphone,Adresse\"\n\tstart-with=\"Nom,Courriel\"\n\tbutton-label=\"Choisir les colonnes\"\n\tbutton-aria-label=\"Choisir les colonnes du personnel\"\n\ttools-label=\"Colonnes à afficher\"\n\trole=\"region\"\n\taria-label=\"Tableau du personnel\"\n\ttabindex=\"0\"\n>\n\t<table>\n\t\t<caption>\n\t\t\tCoordonnées du personnel\n\t\t</caption>\n\t\t<thead>\n\t\t\t<tr>\n\t\t\t\t<th>Nom</th>\n\t\t\t\t<th>Courriel</th>\n\t\t\t\t<th>Téléphone</th>\n\t\t\t\t<th>Adresse</th>\n\t\t\t</tr>\n\t\t</thead>\n\t\t<tbody>\n\t\t\t<tr>\n\t\t\t\t<td>Alice Anderson</td>\n\t\t\t\t<td>alice@example.com</td>\n\t\t\t\t<td>555-0101</td>\n\t\t\t\t<td>123 Oak St</td>\n\t\t\t</tr>\n\t\t\t<!-- rows continue -->\n\t\t\t<tr>\n\t\t\t\t<td>Bob Brown</td>\n\t\t\t\t<td>bob@example.com</td>\n\t\t\t\t<td>555-0202</td>\n\t\t\t\t<td>456 Pine Ave</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td>Carol Clark</td>\n\t\t\t\t<td>carol@example.com</td>\n\t\t\t\t<td>555-0303</td>\n\t\t\t\t<td>789 Elm Rd</td>\n\t\t\t</tr>\n\t\t</tbody>\n\t</table>\n</table-modifiable>\n",
+			"styles": ".custom-controls {\n\t--table-modifiable-tool-bg: #fff;\n\t--table-modifiable-tool-color: #333;\n\tcolor-scheme: light;\n}\n\n.custom-controls .modification-tools-toggle {\n\tbackground: #0969da;\n\tcolor: #fff;\n}\n\n.custom-controls .modification-tools-toggle:hover {\n\tbackground: #0860ca;\n}\n",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "class-only-import",
+			"title": "Class-only import",
+			"description": "<p>\n\tThis page loads the component class from\n\t<code>esm.sh</code> and registers it manually. The package root and\n\t<code>table-modifiable.js</code> export the class without registering it;\n\tunlike the\n\t<a href=\"./unpkg.html#automatic-registration\">definition-module example</a>,\n\tthis import needs <code>customElements.define()</code>.\n</p>\n<p>\n\tAll columns remain readable before enhancement or if loading fails. After\n\tenhancement, open the native popover to choose columns. Focus the table\n\tregion to scroll wider data with the arrow keys.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Class-only import code 1",
+				"live": "Live example"
+			},
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "registration.html",
+					"language": "html",
+					"code": "<script type=\"module\">\n  import { TableModifiableElement } from 'https://esm.sh/@aarongustafson/table-modifiable@1.2.0/table-modifiable.js?bundle&target=es2022';\n\n  if (!customElements.get('table-modifiable')) {\n    customElements.define('table-modifiable', TableModifiableElement);\n  }\n</script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { TableModifiableElement } from 'https://esm.sh/@aarongustafson/table-modifiable@1.2.0/table-modifiable.js?bundle&amp;target=es2022';\n\n  if (!customElements.get('table-modifiable')) {\n    customElements.define('table-modifiable', TableModifiableElement);\n  }\n&lt;/script&gt;</mark>"
+				},
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<table-modifiable\n  removable=\"Name,Email,Phone\"\n  role=\"region\"\n  aria-label=\"Contact table\"\n  tabindex=\"0\"\n>\n  <table>\n    <caption>\n      Contact directory\n    </caption>\n    <thead>\n      <tr>\n        <th>Name</th>\n        <th>Email</th>\n        <th>Phone</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td>John Doe</td>\n        <td>john@example.com</td>\n        <td>555-1234</td>\n      </tr>\n      <!-- rows continue -->\n    </tbody>\n  </table>\n</table-modifiable>",
+					"marked": "<mark>&lt;table-modifiable\n  removable=&quot;Name,Email,Phone&quot;\n  role=&quot;region&quot;\n  aria-label=&quot;Contact table&quot;\n  tabindex=&quot;0&quot;\n&gt;</mark>\n  &lt;table&gt;\n    &lt;caption&gt;\n      Contact directory\n    &lt;/caption&gt;\n    &lt;thead&gt;\n      &lt;tr&gt;\n        &lt;th&gt;Name&lt;/th&gt;\n        &lt;th&gt;Email&lt;/th&gt;\n        &lt;th&gt;Phone&lt;/th&gt;\n      &lt;/tr&gt;\n    &lt;/thead&gt;\n    &lt;tbody&gt;\n      &lt;tr&gt;\n        &lt;td&gt;John Doe&lt;/td&gt;\n        &lt;td&gt;john@example.com&lt;/td&gt;\n        &lt;td&gt;555-1234&lt;/td&gt;\n      &lt;/tr&gt;\n      &lt;!-- rows continue --&gt;\n    &lt;/tbody&gt;\n  &lt;/table&gt;\n<mark>&lt;/table-modifiable&gt;</mark>"
+				}
+			],
+			"storybook": false,
+			"html": "<table-modifiable\n\tremovable=\"Name,Email,Phone\"\n\trole=\"region\"\n\taria-label=\"Contact table\"\n\ttabindex=\"0\"\n>\n\t<table>\n\t\t<caption>\n\t\t\tContact directory\n\t\t</caption>\n\t\t<thead>\n\t\t\t<tr>\n\t\t\t\t<th>Name</th>\n\t\t\t\t<th>Email</th>\n\t\t\t\t<th>Phone</th>\n\t\t\t</tr>\n\t\t</thead>\n\t\t<tbody>\n\t\t\t<tr>\n\t\t\t\t<td>John Doe</td>\n\t\t\t\t<td>john@example.com</td>\n\t\t\t\t<td>555-1234</td>\n\t\t\t</tr>\n\t\t\t<!-- rows continue -->\n\t\t\t<tr>\n\t\t\t\t<td>Jane Smith</td>\n\t\t\t\t<td>jane@example.com</td>\n\t\t\t\t<td>555-5678</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td>Bob Johnson</td>\n\t\t\t\t<td>bob@example.com</td>\n\t\t\t\t<td>555-9012</td>\n\t\t\t</tr>\n\t\t</tbody>\n\t</table>\n</table-modifiable>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "automatic-registration",
+			"title": "Automatic registration",
+			"description": "<p>\n\tThis page loads the guarded definition helper from\n\t<code>unpkg</code>. Importing <code>define.js</code> registers the default\n\ttag automatically. The package root and\n\t<code>table-modifiable.js</code> instead export only the class; see the\n\t<a href=\"./esm.html#class-only-import\">esm.sh example</a>\n\tfor manual registration.\n</p>\n<p>\n\tImporting the helper already registers the default tag; the extra call is\n\tsafe for that same tag. All columns remain readable before enhancement or if\n\tloading fails. Focus the table region to scroll wider data with the arrow\n\tkeys.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Automatic registration code 1",
+				"live": "Live example"
+			},
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "registration.html",
+					"language": "html",
+					"code": "<script type=\"module\">\n  import { defineTableModifiable } from 'https://unpkg.com/@aarongustafson/table-modifiable@latest/define.js?module';\n\n  defineTableModifiable();\n</script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { defineTableModifiable } from 'https://unpkg.com/@aarongustafson/table-modifiable@latest/define.js?module';\n\n  defineTableModifiable();\n&lt;/script&gt;</mark>"
+				},
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<table-modifiable\n  removable=\"Name,Email,Phone\"\n  role=\"region\"\n  aria-label=\"Contact table\"\n  tabindex=\"0\"\n>\n  <table>\n    <caption>\n      Contact directory\n    </caption>\n    <thead>\n      <tr>\n        <th>Name</th>\n        <th>Email</th>\n        <th>Phone</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td>John Doe</td>\n        <td>john@example.com</td>\n        <td>555-1234</td>\n      </tr>\n      <!-- rows continue -->\n    </tbody>\n  </table>\n</table-modifiable>",
+					"marked": "<mark>&lt;table-modifiable\n  removable=&quot;Name,Email,Phone&quot;\n  role=&quot;region&quot;\n  aria-label=&quot;Contact table&quot;\n  tabindex=&quot;0&quot;\n&gt;</mark>\n  &lt;table&gt;\n    &lt;caption&gt;\n      Contact directory\n    &lt;/caption&gt;\n    &lt;thead&gt;\n      &lt;tr&gt;\n        &lt;th&gt;Name&lt;/th&gt;\n        &lt;th&gt;Email&lt;/th&gt;\n        &lt;th&gt;Phone&lt;/th&gt;\n      &lt;/tr&gt;\n    &lt;/thead&gt;\n    &lt;tbody&gt;\n      &lt;tr&gt;\n        &lt;td&gt;John Doe&lt;/td&gt;\n        &lt;td&gt;john@example.com&lt;/td&gt;\n        &lt;td&gt;555-1234&lt;/td&gt;\n      &lt;/tr&gt;\n      &lt;!-- rows continue --&gt;\n    &lt;/tbody&gt;\n  &lt;/table&gt;\n<mark>&lt;/table-modifiable&gt;</mark>"
+				}
+			],
+			"storybook": false,
+			"html": "<table-modifiable\n\tremovable=\"Name,Email,Phone\"\n\trole=\"region\"\n\taria-label=\"Contact table\"\n\ttabindex=\"0\"\n>\n\t<table>\n\t\t<caption>\n\t\t\tContact directory\n\t\t</caption>\n\t\t<thead>\n\t\t\t<tr>\n\t\t\t\t<th>Name</th>\n\t\t\t\t<th>Email</th>\n\t\t\t\t<th>Phone</th>\n\t\t\t</tr>\n\t\t</thead>\n\t\t<tbody>\n\t\t\t<tr>\n\t\t\t\t<td>John Doe</td>\n\t\t\t\t<td>john@example.com</td>\n\t\t\t\t<td>555-1234</td>\n\t\t\t</tr>\n\t\t\t<!-- rows continue -->\n\t\t\t<tr>\n\t\t\t\t<td>Jane Smith</td>\n\t\t\t\t<td>jane@example.com</td>\n\t\t\t\t<td>555-5678</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td>Bob Johnson</td>\n\t\t\t\t<td>bob@example.com</td>\n\t\t\t\t<td>555-9012</td>\n\t\t\t</tr>\n\t\t</tbody>\n\t</table>\n</table-modifiable>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		}
+	]
+}

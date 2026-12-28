@@ -1,0 +1,13 @@
+<p>
+	This page loads the component class from
+	<code>esm.sh</code> and registers it manually. The package root and
+	<code>table-modifiable.js</code> export the class without registering it;
+	unlike the
+	<a href="./unpkg.html#automatic-registration">definition-module example</a>,
+	this import needs <code>customElements.define()</code>.
+</p>
+<p>
+	All columns remain readable before enhancement or if loading fails. After
+	enhancement, open the native popover to choose columns. Focus the table
+	region to scroll wider data with the arrow keys.
+</p>

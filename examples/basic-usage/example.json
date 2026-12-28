@@ -1,0 +1,21 @@
+{
+	"id": "basic-usage",
+	"title": "Choose visible columns",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Basic Usage code 1",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "example.html"
+	},
+	"sources": [
+		{
+			"file": "example.html",
+			"language": "html",
+			"include": ["L1-L24", "L35-L37"]
+		}
+	]
+}

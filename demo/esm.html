@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 	<head>
-		<meta charset="utf-8" />
+		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>table-modifiable via esm.sh</title>
 		<link rel="stylesheet" href="./demo-shell.css" />
@@ -12,10 +12,10 @@
 		<header>
 			<p class="eyebrow">Web component / esm</p>
 			<h1>&lt;table-modifiable&gt;</h1>
-			<p class="lede">
+			<div class="lede">
 				See the <a href="../README.md">README</a> for installation and
 				API documentation.
-			</p>
+			</div>
 			<nav aria-label="Component resources">
 				<a
 					href="https://github.com/aarongustafson/table-modifiable/blob/main/README.md"
@@ -24,13 +24,14 @@
 				<a href="https://github.com/aarongustafson/table-modifiable"
 					>View on GitHub</a
 				>
+
 				<a href="./index.html">All examples</a>
 				<a href="./unpkg.html">unpkg example</a>
 			</nav>
 			<div
 				id="demo-tabs-controls"
 				class="demo-tabs-controls"
-				hidden
+				hidden=""
 				data-code-label="Code"
 				data-live-label="Live example"
 				data-on-label="On"
@@ -42,7 +43,7 @@
 					aria-label="Use tabs for examples"
 				>
 					Use tabs for examples
-					<span data-tabs-state aria-hidden="true">Off</span>
+					<span data-tabs-state="" aria-hidden="true">Off</span>
 				</button>
 				<p>
 					Your choice is saved for other component demos on this site
@@ -53,11 +54,12 @@
 				id="demo-tabs-status"
 				class="enhancement-status"
 				role="status"
-				hidden
+				hidden=""
 				data-load-failure-message="Demo tabs could not load. Code and live examples remain available together."
 				data-preference-failure-message="Your browser could not save or read the tabs preference. Your choice still applies on this page."
 			></p>
 		</header>
+
 		<main id="main" tabindex="-1">
 			<p
 				id="microlighter-status"
@@ -66,10 +68,10 @@
 				data-theme-failure-message="Code highlighting and Copy controls are available, but the syntax theme could not load."
 				class="enhancement-status"
 				role="status"
-				hidden
+				hidden=""
 			></p>
 
-			<section id="class-only-import" class="demo-section">
+			<section class="demo-section" id="class-only-import">
 				<h2>Class-only import</h2>
 				<p>
 					This page loads the component class from
@@ -86,6 +88,7 @@
 					columns. Focus the table region to scroll wider data with
 					the arrow keys.
 				</p>
+
 				<div class="code-demo-pair">
 					<tabbed-interface data-demo-tabs presentation="linear">
 						<h3 data-demo-tab="code" hidden>Code</h3>
@@ -96,27 +99,41 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Class-only import code 1"
 								tabindex="0"
-							><code>&lt;script type="module"&gt;
-<mark>import { TableModifiableElement } from
-  'https://esm.sh/@aarongustafson/table-modifiable@1.2.0/table-modifiable.js?bundle&amp;target=es2022';</mark>
-if (!customElements.get('table-modifiable')) {
-  <mark>customElements.define('table-modifiable', TableModifiableElement);</mark>
-}
-&lt;/script&gt;
+								aria-label="Class-only import code 1"
+								data-language="html"
+							><code><mark>&lt;script type=&quot;module&quot;&gt;
+  import { TableModifiableElement } from 'https://esm.sh/@aarongustafson/table-modifiable@1.2.0/table-modifiable.js?bundle&amp;target=es2022';
 
-<mark>&lt;table-modifiable removable="Name,Email,Phone"
-  role="region" aria-label="Contact table" tabindex="0"&gt;</mark>
+  if (!customElements.get('table-modifiable')) {
+    customElements.define('table-modifiable', TableModifiableElement);
+  }
+&lt;/script&gt;</mark>
+
+<mark>&lt;table-modifiable
+  removable=&quot;Name,Email,Phone&quot;
+  role=&quot;region&quot;
+  aria-label=&quot;Contact table&quot;
+  tabindex=&quot;0&quot;
+&gt;</mark>
   &lt;table&gt;
-    &lt;caption&gt;Contact directory&lt;/caption&gt;
-    &lt;thead&gt;&lt;tr&gt;
-      &lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Email&lt;/th&gt;&lt;th&gt;Phone&lt;/th&gt;
-    &lt;/tr&gt;&lt;/thead&gt;
+    &lt;caption&gt;
+      Contact directory
+    &lt;/caption&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th&gt;Name&lt;/th&gt;
+        &lt;th&gt;Email&lt;/th&gt;
+        &lt;th&gt;Phone&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
     &lt;tbody&gt;
-      &lt;tr&gt;&lt;td&gt;John Doe&lt;/td&gt;&lt;td&gt;john@example.com&lt;/td&gt;&lt;td&gt;555-1234&lt;/td&gt;&lt;/tr&gt;
-      &lt;tr&gt;&lt;td&gt;Jane Smith&lt;/td&gt;&lt;td&gt;jane@example.com&lt;/td&gt;&lt;td&gt;555-5678&lt;/td&gt;&lt;/tr&gt;
-      &lt;tr&gt;&lt;td&gt;Bob Johnson&lt;/td&gt;&lt;td&gt;bob@example.com&lt;/td&gt;&lt;td&gt;555-9012&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td&gt;John Doe&lt;/td&gt;
+        &lt;td&gt;john@example.com&lt;/td&gt;
+        &lt;td&gt;555-1234&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;!-- rows continue --&gt;
     &lt;/tbody&gt;
   &lt;/table&gt;
 <mark>&lt;/table-modifiable&gt;</mark></code></pre>
@@ -146,6 +163,7 @@ if (!customElements.get('table-modifiable')) {
 											<td>john@example.com</td>
 											<td>555-1234</td>
 										</tr>
+										<!-- rows continue -->
 										<tr>
 											<td>Jane Smith</td>
 											<td>jane@example.com</td>
@@ -164,6 +182,7 @@ if (!customElements.get('table-modifiable')) {
 				</div>
 			</section>
 		</main>
+
 		<footer>
 			<p>
 				Made with ❤️ by
@@ -185,6 +204,7 @@ if (!customElements.get('table-modifiable')) {
 				);
 			}
 		</script>
+
 		<script type="module" src="./code-examples.js"></script>
 	</body>
 </html>

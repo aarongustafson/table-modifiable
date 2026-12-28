@@ -1,0 +1,14 @@
+.custom-controls {
+	--table-modifiable-tool-bg: #fff;
+	--table-modifiable-tool-color: #333;
+	color-scheme: light;
+}
+
+.custom-controls .modification-tools-toggle {
+	background: #0969da;
+	color: #fff;
+}
+
+.custom-controls .modification-tools-toggle:hover {
+	background: #0860ca;
+}

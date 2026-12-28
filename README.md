@@ -15,6 +15,9 @@ columns.
 
 [Live Demo](https://aarongustafson.github.io/table-modifiable/demo/) ([Source](./demo/index.html))
 
+The [authored examples](./examples/README.md) generate these demos and the
+published `@aarongustafson/table-modifiable/examples/catalog.json` catalog.
+
 The live demo covers [initial visibility](https://aarongustafson.github.io/table-modifiable/demo/#initial-columns),
 [French labels](https://aarongustafson.github.io/table-modifiable/demo/#french-labels),
 [change events](https://aarongustafson.github.io/table-modifiable/demo/#column-events),
