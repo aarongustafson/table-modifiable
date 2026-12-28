@@ -69,6 +69,7 @@ it('stages catalog dependencies without exposing authoring or development files'
 		'package.json',
 		'node_modules',
 		'test',
+		'examples/catalog.json',
 		'examples/index.json',
 		'examples/column-events/example.html',
 	])
@@ -83,4 +84,18 @@ it('stages catalog dependencies without exposing authoring or development files'
 	expect(exportsMap['./examples/catalog.json']).toBe(
 		'./examples/catalog.json',
 	);
+});
+
+it('exposes the published event-log module through the package subpath', () => {
+	expect(
+		execFileSync(
+			process.execPath,
+			[
+				'--input-type=module',
+				'-e',
+				"import { mount } from '@aarongustafson/table-modifiable/examples/column-events/behavior.js'; console.log(typeof mount);",
+			],
+			{ encoding: 'utf8' },
+		).trim(),
+	).toBe('function');
 });

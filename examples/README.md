@@ -25,6 +25,8 @@ listener on cleanup. Static demos mount it independently of optional code
 enhancement. Catalog adapters import `behaviorPath` relative to the package’s
 generated `demo/` base and call cleanup before remounting or disposing.
 Do not execute displayed source or evaluate the catalog’s behavior text.
+Package consumers can import `mount` from
+`@aarongustafson/table-modifiable/examples/column-events/behavior.js`.
 Registration happens at document scope, separately from mounting.
 CDN examples use their own registration modules and set `storybook: false`.
 
@@ -32,6 +34,11 @@ CDN examples use their own registration modules and set `storybook: false`.
 generated demos, and the event-log module under ignored `_site/`. It does not
 copy dependencies, tests, or authoring files, and does not deploy. The catalog
 and event module are explicitly included in the npm package.
+The catalog is build-time adapter input distributed through npm, not a runtime
+Pages endpoint. Static demos do not fetch it; they import their staged behavior
+modules directly. Adapters load the published catalog and resolve its module
+paths against the package’s demo base. Browser tests serve the checkout’s catalog
+as a fixture, not as part of the deployed site.
 
 The version hook updates the authored esm.sh pin, regenerates and stages all
 compiler outputs, and retains the existing postversion push. Ordinary builds

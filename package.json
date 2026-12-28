@@ -40,7 +40,8 @@
 			"import": "./define.js"
 		},
 		"./custom-elements.json": "./custom-elements.json",
-		"./examples/catalog.json": "./examples/catalog.json"
+		"./examples/catalog.json": "./examples/catalog.json",
+		"./examples/column-events/behavior.js": "./examples/column-events/behavior.js"
 	},
 	"files": [
 		"table-modifiable.d.ts",
