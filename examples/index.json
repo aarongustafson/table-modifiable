@@ -1,0 +1,68 @@
+{
+	"schemaVersion": 1,
+	"repository": "aarongustafson/table-modifiable",
+	"component": {
+		"package": "@aarongustafson/table-modifiable",
+		"tagName": "table-modifiable",
+		"registrationExport": "./define.js"
+	},
+	"publicFiles": [
+		"table-modifiable.js",
+		"define.js",
+		"index.js",
+		"custom-elements.json"
+	],
+	"styles": ["styles.css"],
+	"pages": [
+		{
+			"output": "demo/index.html",
+			"shell": "index-page.html",
+			"title": "Modifiable Table Web Component Demo",
+			"eyebrow": "Web component / Examples",
+			"introduction": "content/index-introduction.html",
+			"registration": "content/register-local.html",
+			"notice": "content/notice.html",
+			"sections": [
+				{
+					"example": "basic-usage/example.json"
+				},
+				{
+					"example": "initial-columns/example.json"
+				},
+				{
+					"example": "french-labels/example.json"
+				},
+				{
+					"example": "column-events/example.json"
+				},
+				{
+					"example": "custom-palette/example.json"
+				}
+			]
+		},
+		{
+			"output": "demo/esm.html",
+			"title": "table-modifiable via esm.sh",
+			"eyebrow": "Web component / esm",
+			"introduction": "content/esm-introduction.html",
+			"registration": "class-only-import/registration.html",
+			"sections": [
+				{
+					"example": "class-only-import/example.json"
+				}
+			]
+		},
+		{
+			"output": "demo/unpkg.html",
+			"title": "table-modifiable via unpkg",
+			"eyebrow": "Web component / unpkg",
+			"introduction": "content/unpkg-introduction.html",
+			"registration": "automatic-registration/registration.html",
+			"sections": [
+				{
+					"example": "automatic-registration/example.json"
+				}
+			]
+		}
+	]
+}

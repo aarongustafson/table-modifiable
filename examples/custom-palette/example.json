@@ -1,0 +1,26 @@
+{
+	"id": "custom-palette",
+	"title": "Add an optional palette",
+	"description": "description.html",
+	"lang": "fr",
+	"dir": "ltr",
+	"labels": {
+		"code": "Code de la palette personnalisée",
+		"live": "Exemple interactif"
+	},
+	"live": {
+		"html": "example.html",
+		"styles": ["styles.css"]
+	},
+	"sources": [
+		{
+			"file": "styles.css",
+			"language": "css"
+		},
+		{
+			"file": "example.html",
+			"language": "html",
+			"include": ["L1-L31", "L44-L46"]
+		}
+	]
+}

@@ -1,0 +1,29 @@
+{
+	"id": "column-events",
+	"title": "Respond to column changes",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Event Listener Demo code 4",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "example.html",
+		"behavior": {
+			"file": "behavior.js",
+			"export": "mount"
+		}
+	},
+	"sources": [
+		{
+			"file": "example.html",
+			"language": "html",
+			"include": ["L1-L25", "L36-L43"]
+		},
+		{
+			"file": "behavior.js",
+			"language": "javascript"
+		}
+	]
+}

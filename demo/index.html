@@ -12,12 +12,12 @@
 		<header>
 			<p class="eyebrow">Web component / Examples</p>
 			<h1>&lt;table-modifiable&gt;</h1>
-			<p class="lede">
+			<div class="lede">
 				Let people choose which columns to read in a native HTML table.
 				See the
 				<a href="../README.md">README</a>
 				for installation and API documentation.
-			</p>
+			</div>
 			<nav aria-label="Component resources">
 				<a
 					href="https://github.com/aarongustafson/table-modifiable/blob/main/README.md"
@@ -26,13 +26,14 @@
 				<a href="https://github.com/aarongustafson/table-modifiable"
 					>View on GitHub</a
 				>
+
 				<a href="./esm.html">esm.sh example</a>
 				<a href="./unpkg.html">unpkg example</a>
 			</nav>
 			<div
 				id="demo-tabs-controls"
 				class="demo-tabs-controls"
-				hidden
+				hidden=""
 				data-code-label="Code"
 				data-live-label="Live example"
 				data-on-label="On"
@@ -44,7 +45,7 @@
 					aria-label="Use tabs for examples"
 				>
 					Use tabs for examples
-					<span data-tabs-state aria-hidden="true">Off</span>
+					<span data-tabs-state="" aria-hidden="true">Off</span>
 				</button>
 				<p>
 					Your choice is saved for other component demos on this site
@@ -55,7 +56,7 @@
 				id="demo-tabs-status"
 				class="enhancement-status"
 				role="status"
-				hidden
+				hidden=""
 				data-load-failure-message="Demo tabs could not load. Code and live examples remain available together."
 				data-preference-failure-message="Your browser could not save or read the tabs preference. Your choice still applies on this page."
 			></p>
@@ -69,17 +70,16 @@
 				data-theme-failure-message="Code highlighting and Copy controls are available, but the syntax theme could not load."
 				class="enhancement-status"
 				role="status"
-				hidden
+				hidden=""
 			></p>
-
 			<p class="note">
 				Without JavaScript or if the component module fails to load,
 				every authored column stays readable. Enhancement adds a button
 				and native popover with labeled checkboxes. Focus a table region
 				and use the arrow keys to scroll wider data.
 			</p>
-			<!-- Basic Example -->
-			<section id="basic-usage" class="demo-section">
+
+			<section class="demo-section" id="basic-usage">
 				<h2>Choose visible columns</h2>
 				<p>
 					Wrap a simple table in <code>&lt;table-modifiable&gt;</code>
@@ -107,12 +107,19 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Basic Usage code 1"
 								tabindex="0"
-							><code><mark>&lt;table-modifiable removable="Name,Email,Phone"
-  role="region" aria-label="Contact table" tabindex="0"&gt;</mark>
+								aria-label="Basic Usage code 1"
+								data-language="html"
+							><code><mark>&lt;table-modifiable
+  removable=&quot;Name,Email,Phone&quot;
+  role=&quot;region&quot;
+  aria-label=&quot;Contact table&quot;
+  tabindex=&quot;0&quot;
+&gt;</mark>
   &lt;table&gt;
-    &lt;caption&gt;Contact directory&lt;/caption&gt;
+    &lt;caption&gt;
+      Contact directory
+    &lt;/caption&gt;
     &lt;thead&gt;
       &lt;tr&gt;
         &lt;th&gt;Name&lt;/th&gt;
@@ -126,16 +133,7 @@
         &lt;td&gt;john@example.com&lt;/td&gt;
         &lt;td&gt;555-1234&lt;/td&gt;
       &lt;/tr&gt;
-      &lt;tr&gt;
-        &lt;td&gt;Jane Smith&lt;/td&gt;
-        &lt;td&gt;jane@example.com&lt;/td&gt;
-        &lt;td&gt;555-5678&lt;/td&gt;
-      &lt;/tr&gt;
-      &lt;tr&gt;
-        &lt;td&gt;Bob Johnson&lt;/td&gt;
-        &lt;td&gt;bob@example.com&lt;/td&gt;
-        &lt;td&gt;555-9012&lt;/td&gt;
-      &lt;/tr&gt;
+      &lt;!-- rows continue --&gt;
     &lt;/tbody&gt;
   &lt;/table&gt;
 <mark>&lt;/table-modifiable&gt;</mark></code></pre>
@@ -165,6 +163,7 @@
 											<td>john@example.com</td>
 											<td>555-1234</td>
 										</tr>
+										<!-- rows continue -->
 										<tr>
 											<td>Jane Smith</td>
 											<td>jane@example.com</td>
@@ -182,9 +181,7 @@
 					</tabbed-interface>
 				</div>
 			</section>
-
-			<!-- Example with start-with -->
-			<section id="initial-columns" class="demo-section">
+			<section class="demo-section" id="initial-columns">
 				<h2>Start with fewer columns</h2>
 				<p>
 					Set <code>start-with="Product,Price"</code> to show only
@@ -215,15 +212,39 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Hiding Columns by Default code 2"
 								tabindex="0"
+								aria-label="Hiding Columns by Default code 2"
+								data-language="html"
 							><code><mark>&lt;table-modifiable
-  removable="Product,Price,Stock,Category,Supplier"
-  start-with="Product,Price"
-  role="region" aria-label="Product table" tabindex="0"&gt;</mark>
+  removable=&quot;Product,Price,Stock,Category,Supplier&quot;
+  start-with=&quot;Product,Price&quot;
+  role=&quot;region&quot;
+  aria-label=&quot;Product table&quot;
+  tabindex=&quot;0&quot;
+&gt;</mark>
   &lt;table&gt;
-    &lt;caption&gt;Product pricing and stock&lt;/caption&gt;
-    &lt;!-- table content --&gt;
+    &lt;caption&gt;
+      Product pricing and stock
+    &lt;/caption&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th&gt;Product&lt;/th&gt;
+        &lt;th&gt;Price&lt;/th&gt;
+        &lt;th&gt;Stock&lt;/th&gt;
+        &lt;th&gt;Category&lt;/th&gt;
+        &lt;th&gt;Supplier&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;td&gt;Widget&lt;/td&gt;
+        &lt;td&gt;$9.99&lt;/td&gt;
+        &lt;td&gt;42&lt;/td&gt;
+        &lt;td&gt;Tools&lt;/td&gt;
+        &lt;td&gt;Acme Corp&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;!-- rows continue --&gt;
+    &lt;/tbody&gt;
   &lt;/table&gt;
 <mark>&lt;/table-modifiable&gt;</mark></code></pre>
 						</micro-lighter>
@@ -257,6 +278,7 @@
 											<td>Tools</td>
 											<td>Acme Corp</td>
 										</tr>
+										<!-- rows continue -->
 										<tr>
 											<td>Gadget</td>
 											<td>$19.99</td>
@@ -278,9 +300,7 @@
 					</tabbed-interface>
 				</div>
 			</section>
-
-			<!-- Custom Labels Example -->
-			<section id="french-labels" class="demo-section">
+			<section class="demo-section" id="french-labels">
 				<h2>Rewrite or translate labels</h2>
 				<p>
 					Match your application’s vocabulary or translate the button
@@ -303,20 +323,41 @@
 							data-label="HTML"
 						>
 							<pre
+								tabindex="0"
+								aria-label="Code de l’interface personnalisée"
 								lang="fr"
 								data-language="html"
-								aria-label="Code de l’interface personnalisée"
-								tabindex="0"
 							><code><mark>&lt;table-modifiable
-  removable="Nom,Courriel,Téléphone,Adresse"
-  start-with="Nom,Courriel"
-  button-label="Choisir les colonnes"
-  button-aria-label="Choisir les colonnes du personnel"
-  tools-label="Colonnes à afficher"
-  role="region" aria-label="Tableau du personnel" tabindex="0"&gt;</mark>
+  removable=&quot;Nom,Courriel,Téléphone,Adresse&quot;
+  start-with=&quot;Nom,Courriel&quot;
+  button-label=&quot;Choisir les colonnes&quot;
+  button-aria-label=&quot;Choisir les colonnes du personnel&quot;
+  tools-label=&quot;Colonnes à afficher&quot;
+  role=&quot;region&quot;
+  aria-label=&quot;Tableau du personnel&quot;
+  tabindex=&quot;0&quot;
+&gt;</mark>
   &lt;table&gt;
-    &lt;caption&gt;Coordonnées du personnel&lt;/caption&gt;
-    &lt;!-- table content --&gt;
+    &lt;caption&gt;
+      Coordonnées du personnel
+    &lt;/caption&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th&gt;Nom&lt;/th&gt;
+        &lt;th&gt;Courriel&lt;/th&gt;
+        &lt;th&gt;Téléphone&lt;/th&gt;
+        &lt;th&gt;Adresse&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;td&gt;Alice Anderson&lt;/td&gt;
+        &lt;td&gt;alice@example.com&lt;/td&gt;
+        &lt;td&gt;555-0101&lt;/td&gt;
+        &lt;td&gt;123 Oak St&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;!-- rows continue --&gt;
+    &lt;/tbody&gt;
   &lt;/table&gt;
 <mark>&lt;/table-modifiable&gt;</mark></code></pre>
 						</micro-lighter>
@@ -355,6 +396,7 @@
 											<td>555-0101</td>
 											<td>123 Oak St</td>
 										</tr>
+										<!-- rows continue -->
 										<tr>
 											<td>Bob Brown</td>
 											<td>bob@example.com</td>
@@ -374,9 +416,7 @@
 					</tabbed-interface>
 				</div>
 			</section>
-
-			<!-- Events Example -->
-			<section id="column-events" class="demo-section">
+			<section class="demo-section" id="column-events">
 				<h2>Respond to column changes</h2>
 				<p>
 					Listen to the <code>table-modifiable:change</code> event to
@@ -397,39 +437,66 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Event Listener Demo code 4"
 								tabindex="0"
+								aria-label="Event Listener Demo code 4"
+								data-language="html"
 							><code><mark>&lt;table-modifiable
-  id="event-demo"
-  removable="First Name,Last Name,Department"
-  role="region" aria-label="Event example table" tabindex="0"&gt;</mark>
-  &lt;!-- table --&gt;
+  id=&quot;event-demo&quot;
+  removable=&quot;First Name,Last Name,Department&quot;
+  role=&quot;region&quot;
+  aria-label=&quot;Event example table&quot;
+  tabindex=&quot;0&quot;
+&gt;</mark>
+  &lt;table&gt;
+    &lt;caption&gt;
+      Staff departments
+    &lt;/caption&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th&gt;First Name&lt;/th&gt;
+        &lt;th&gt;Last Name&lt;/th&gt;
+        &lt;th&gt;Department&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;td&gt;Alice&lt;/td&gt;
+        &lt;td&gt;Anderson&lt;/td&gt;
+        &lt;td&gt;Engineering&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;!-- rows continue --&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
 <mark>&lt;/table-modifiable&gt;</mark>
 
-&lt;div class="event-log" id="event-log"&gt;
+&lt;div class=&quot;event-log&quot; id=&quot;event-log&quot;&gt;
   &lt;h3&gt;Event Log&lt;/h3&gt;
   &lt;p&gt;Toggle columns above to see events:&lt;/p&gt;
 &lt;/div&gt;
 
-&lt;script&gt;
-const eventDemo = document.querySelector('#event-demo');
-const eventLog = document.querySelector('#event-log');
-
-if (eventDemo &amp;&amp; eventLog) {
-  eventDemo.addEventListener(<mark>'table-modifiable:change'</mark>, (event) => {
+&lt;script type="module"&gt;
+<mark>export function mount(root) {
+  const table = root.querySelector('#event-demo');
+  const log = root.querySelector('#event-log');
+  const record = (event) =&gt; {
     const pre = document.createElement('pre');
-    pre.textContent = JSON.stringify({
-      column: <mark>event.detail.column</mark>,
-      visible: <mark>event.detail.visible</mark>,
-      timestamp: new Date().toLocaleTimeString(),
-    }, null, 2);
-    eventLog.appendChild(pre);
-
-    // Keep only last 5 events
-    const pres = eventLog.querySelectorAll('pre');
-    if (pres.length &gt; 5) pres[0].remove();
-  });
-}
+    pre.textContent = JSON.stringify(
+      {
+        column: event.detail.column,
+        visible: event.detail.visible,
+        timestamp: new Date().toLocaleTimeString(),
+      },
+      null,
+      2,
+    );
+    log.appendChild(pre);
+    const entries = log.querySelectorAll('pre');
+    if (entries.length &gt; 5) entries[0].remove();
+  };
+  table.addEventListener('table-modifiable:change', record);
+  return () =&gt; table.removeEventListener('table-modifiable:change', record);
+}</mark>
+<mark>mount(document);</mark>
 &lt;/script&gt;</code></pre>
 						</micro-lighter>
 						<h3 data-demo-tab="live" hidden>Live example</h3>
@@ -458,6 +525,7 @@ if (eventDemo &amp;&amp; eventLog) {
 											<td>Anderson</td>
 											<td>Engineering</td>
 										</tr>
+										<!-- rows continue -->
 										<tr>
 											<td>Bob</td>
 											<td>Brown</td>
@@ -480,8 +548,7 @@ if (eventDemo &amp;&amp; eventLog) {
 					</tabbed-interface>
 				</div>
 			</section>
-
-			<section id="custom-palette" class="demo-section">
+			<section class="demo-section" id="custom-palette">
 				<h2>Add an optional palette</h2>
 				<p>
 					These are the same French labels with a blue button and a
@@ -490,11 +557,13 @@ if (eventDemo &amp;&amp; eventLog) {
 				</p>
 				<p>
 					The component injects no CSS. The custom properties below
-					work because <a href="./styles.css">this page’s CSS</a>
+					work because
+					<a href="./styles.css">this page’s CSS</a>
 					consumes them. See the
 					<a href="../README.md#styling">styling reference</a>
 					for the control selectors and a complete stylesheet.
 				</p>
+
 				<div class="code-demo-pair">
 					<tabbed-interface data-demo-tabs presentation="linear">
 						<h3 data-demo-tab="code" hidden>Code</h3>
@@ -505,34 +574,59 @@ if (eventDemo &amp;&amp; eventLog) {
 							data-label="HTML"
 						>
 							<pre
+								tabindex="0"
+								aria-label="Code de la palette personnalisée"
 								lang="fr"
 								data-language="html"
-								aria-label="Code de la palette personnalisée"
-								tabindex="0"
 							><code>&lt;style&gt;
-.custom-controls {
-  <mark>--table-modifiable-tool-bg</mark>: #fff;
-  <mark>--table-modifiable-tool-color</mark>: #333;
+<mark>.custom-controls {
+  --table-modifiable-tool-bg: #fff;
+  --table-modifiable-tool-color: #333;
   color-scheme: light;
 }
+
 .custom-controls .modification-tools-toggle {
   background: #0969da;
   color: #fff;
 }
+
 .custom-controls .modification-tools-toggle:hover {
   background: #0860ca;
-}
+}</mark>
 &lt;/style&gt;
-<mark>&lt;table-modifiable class="custom-controls"
-  removable="Nom,Courriel,Téléphone,Adresse"
-  start-with="Nom,Courriel"
-  button-label="Choisir les colonnes"
-  button-aria-label="Choisir les colonnes du personnel"
-  tools-label="Colonnes à afficher"
-  role="region" aria-label="Tableau du personnel" tabindex="0"&gt;</mark>
+
+<mark>&lt;table-modifiable
+  class=&quot;custom-controls&quot;
+  removable=&quot;Nom,Courriel,Téléphone,Adresse&quot;
+  start-with=&quot;Nom,Courriel&quot;
+  button-label=&quot;Choisir les colonnes&quot;
+  button-aria-label=&quot;Choisir les colonnes du personnel&quot;
+  tools-label=&quot;Colonnes à afficher&quot;
+  role=&quot;region&quot;
+  aria-label=&quot;Tableau du personnel&quot;
+  tabindex=&quot;0&quot;
+&gt;</mark>
   &lt;table&gt;
-    &lt;caption&gt;Coordonnées du personnel&lt;/caption&gt;
-    &lt;!-- same French table as above --&gt;
+    &lt;caption&gt;
+      Coordonnées du personnel
+    &lt;/caption&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th&gt;Nom&lt;/th&gt;
+        &lt;th&gt;Courriel&lt;/th&gt;
+        &lt;th&gt;Téléphone&lt;/th&gt;
+        &lt;th&gt;Adresse&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;td&gt;Alice Anderson&lt;/td&gt;
+        &lt;td&gt;alice@example.com&lt;/td&gt;
+        &lt;td&gt;555-0101&lt;/td&gt;
+        &lt;td&gt;123 Oak St&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;!-- rows continue --&gt;
+    &lt;/tbody&gt;
   &lt;/table&gt;
 <mark>&lt;/table-modifiable&gt;</mark></code></pre>
 						</micro-lighter>
@@ -572,6 +666,7 @@ if (eventDemo &amp;&amp; eventLog) {
 											<td>555-0101</td>
 											<td>123 Oak St</td>
 										</tr>
+										<!-- rows continue -->
 										<tr>
 											<td>Bob Brown</td>
 											<td>bob@example.com</td>
@@ -591,8 +686,6 @@ if (eventDemo &amp;&amp; eventLog) {
 					</tabbed-interface>
 				</div>
 			</section>
-
-			<!-- API Reference -->
 			<section class="api-reference">
 				<h2>API Reference</h2>
 				<p>
@@ -615,36 +708,7 @@ if (eventDemo &amp;&amp; eventLog) {
 		</footer>
 
 		<script src="../define.js" type="module"></script>
-		<script>
-			// Event logging demo
-			const eventDemo = document.querySelector('#event-demo');
-			const eventLog = document.querySelector('#event-log');
-
-			if (eventDemo && eventLog) {
-				eventDemo.addEventListener(
-					'table-modifiable:change',
-					(event) => {
-						const pre = document.createElement('pre');
-						pre.textContent = JSON.stringify(
-							{
-								column: event.detail.column,
-								visible: event.detail.visible,
-								timestamp: new Date().toLocaleTimeString(),
-							},
-							null,
-							2,
-						);
-						eventLog.appendChild(pre);
-
-						// Keep only last 5 events
-						const pres = eventLog.querySelectorAll('pre');
-						if (pres.length > 5) {
-							pres[0].remove();
-						}
-					},
-				);
-			}
-		</script>
+		<script type="module" src="./example-behaviors.js"></script>
 		<script type="module" src="./code-examples.js"></script>
 	</body>
 </html>
